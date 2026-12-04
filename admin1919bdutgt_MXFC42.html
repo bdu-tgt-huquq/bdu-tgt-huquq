@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#091e42" />
+<meta name="robots" content="noindex,nofollow" />
+<title>TGT Admin Paneli · BDU Hüquq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#091e42;--navy-2:#12387a;--navy-3:#1d52b8;
+  --gold:#d4a528;--gold-2:#f6e6b4;
+  --bg:#f2f5fb;--card:#ffffff;--text:#0f1c35;--muted:#5b6987;--line:#dfe6f2;
+  --ok:#0f9d62;--warn:#c87d0a;--bad:#d93838;
+  --shadow-sm:0 2px 10px rgba(9,30,66,.05);
+  --shadow:0 8px 28px rgba(9,30,66,.08);
+  --shadow-lg:0 18px 44px rgba(9,30,66,.16);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--text);font-size:14.5px;line-height:1.48;
+}
+svg.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button{font:inherit;cursor:pointer}
+input,select,textarea{
+  width:100%;padding:10.5px 13px;border:1.5px solid var(--line);border-radius:11px;
+  font:inherit;background:#f9fbff;color:var(--text);outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--navy-3);background:#fff;box-shadow:0 0 0 4px rgba(29,82,184,.12);
+}
+label.lbl{display:block;font-weight:600;font-size:13px;margin:12px 0 5px;color:#1e2d4d}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 16px;border:0;border-radius:11px;
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;
+  font-weight:700;transition:transform .2s var(--ease),box-shadow .2s var(--ease),filter .2s;
+  text-decoration:none;white-space:nowrap;box-shadow:0 6px 16px rgba(9,30,66,.16);
+}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.block{width:100%;margin-top:16px;padding:13px}
+.btn.ghost{background:#e8eef9;color:var(--navy);box-shadow:none}
+.btn.ghost:hover{background:#dce5f6}
+.btn.gold{background:linear-gradient(135deg,#dfb135,var(--gold));color:var(--navy)}
+.btn.bad{background:linear-gradient(135deg,#c92c2c,var(--bad))}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.link{background:none;border:0;color:var(--navy-2);text-decoration:underline;padding:0;font-size:13px;font-weight:600}
+.hidden,[hidden]{display:none!important}
+.notice{padding:12px 14px;border-radius:11px;font-size:13px;margin:10px 0}
+.notice.info{background:#e8f0ff;color:#173a7d;border:1px solid #cdddf9}
+.notice.warn{background:#fff8e5;color:#6e4d00;border:1px solid #f4df9e}
+.notice.bad{background:#fdecec;color:#8c1d1d;border:1px solid #f5c6c6}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3.5px 9.5px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.st-new{background:#e7effe;color:#173e8a}
+.st-rev{background:#fff2d6;color:#8a5900}
+.st-ok{background:#def7eb;color:#0d7548}
+.md-pub{background:#ecf0f7;color:#344361}
+.md-anon{background:#12254b;color:#f5d678}
+.unread{background:var(--bad);color:#fff;border-radius:999px;padding:1.5px 7px;font-weight:800;font-size:11px}
+.spin{width:15px;height:15px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* LOGO BOX */
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(145deg,#e5bc47,var(--gold));color:var(--navy);
+  display:grid;place-items:center;flex-shrink:0;overflow:hidden;
+  border:1.5px solid rgba(255,255,255,.28);box-shadow:0 6px 16px rgba(0,0,0,.2);
+}
+.brand-mark.lg{width:58px;height:58px;border-radius:16px;margin-bottom:14px}
+.brand-mark.has-img{background:#fff;padding:3px}
+.brand-mark img{width:100%;height:100%;object-fit:contain;border-radius:9px;display:block}
+.brand-mark svg{width:22px;height:22px;stroke:var(--navy);stroke-width:1.9;fill:none}
+.brand-mark.lg svg{width:28px;height:28px}
+
+/* LOGIN */
+#login{
+  min-height:100%;display:grid;place-items:center;padding:20px;
+  background:radial-gradient(circle at 20% 20%,rgba(212,165,40,.16),transparent 45%),
+             linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,var(--navy-3) 100%);
+}
+.lcard{
+  background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.32);
+  padding:30px 28px;width:100%;max-width:410px;animation:fadeUp .38s var(--ease) both;
+}
+.lcard h1{font-size:20px;font-weight:800;margin:0;color:var(--navy)}
+.lcard p.sub{color:var(--muted);margin:4px 0 8px;font-size:13px}
+
+/* APP SHELL */
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.topbar{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 65%,var(--navy-3) 100%);
+  color:#fff;display:flex;align-items:center;gap:12px;padding:11px 18px;flex-wrap:wrap;
+  box-shadow:var(--shadow);position:relative;
+}
+.topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.65;
+}
+.topbar h1{font-size:15.5px;font-weight:800;margin:0}
+.topbar small{opacity:.82;font-size:11.5px}
+.topbar .sp{flex:1}
+.topbar .me{font-size:12.5px;text-align:right;line-height:1.3}
+.role{background:var(--gold);color:var(--navy);padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.4px}
+
+.tabs{
+  display:flex;gap:6px;background:#fff;border-bottom:1px solid var(--line);
+  padding:0 14px;overflow-x:auto;
+}
+.tabs button{
+  border:0;background:none;padding:12.5px 14px;font-weight:700;font-size:13.5px;
+  color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:7px;transition:color .2s,border-color .2s;
+}
+.tabs button:hover{color:var(--navy)}
+.tabs button.active{color:var(--navy);border-bottom-color:var(--gold)}
+.tab{display:none;flex:1;min-height:0}
+.tab.active{display:flex;flex-direction:column;animation:fadeUp .26s var(--ease) both}
+
+/* STATS & FILTERS */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:13px 16px 0}
+.stat{
+  background:#fff;border-radius:14px;box-shadow:var(--shadow-sm);padding:11px 15px;
+  cursor:pointer;border:1.5px solid var(--line);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s;
+}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.stat.on{border-color:var(--gold);background:#fffdf6}
+.stat small{color:var(--muted);font-size:12px;font-weight:600;display:block}
+.stat b{font-size:22px;font-weight:800;color:var(--navy)}
+.filters{display:flex;gap:8px;padding:12px 16px;flex-wrap:wrap}
+.filters input{flex:2;min-width:190px}
+.filters select{flex:1;min-width:130px;width:auto}
+
+/* SPLIT VIEW */
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(310px,390px) 1fr;gap:13px;padding:0 16px 16px}
+.list{background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);overflow-y:auto}
+.item{
+  padding:13px 15px;border-bottom:1px solid var(--line);cursor:pointer;
+  border-left:4px solid transparent;transition:background .18s,border-color .18s;
+}
+.item:hover{background:#f6f9ff}
+.item.sel{background:#edf3ff;border-left-color:var(--navy-2)}
+.item.has-unread{border-left-color:var(--bad)}
+.item .r1{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.item .r1 b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--navy)}
+.item .r1 .t{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.item .subj{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .r3{display:flex;gap:6px;align-items:center;margin-top:5px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.empty{padding:34px 20px;text-align:center;color:var(--muted)}
+
+.detail{background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.d-empty{margin:auto;color:var(--muted);text-align:center;padding:30px}
+.d-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fafcff}
+.d-head .back{display:none;border:0;background:#e8eef9;border-radius:9px;padding:5px 10px;color:var(--navy)}
+.d-head b.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:var(--navy)}
+.d-body{flex:1;display:grid;grid-template-columns:1fr minmax(285px,360px);min-height:0}
+.d-info{overflow-y:auto;padding:15px 17px;border-left:1px solid var(--line);order:2}
+.d-info h4{margin:16px 0 7px;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:800}
+.d-info h4:first-child{margin-top:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px}
+.kv span{color:var(--muted)}
+.kv a{color:var(--navy-2);font-weight:600}
+.statusbtns{display:flex;gap:6px;flex-wrap:wrap}
+.statusbtns button{
+  flex:1;border:1.5px solid var(--line);background:#f9fbff;border-radius:10px;
+  padding:8.5px 6px;font-weight:700;font-size:12.5px;color:#2b3b5c;transition:all .2s var(--ease);
+}
+.statusbtns button:hover{border-color:#b8caec}
+.statusbtns button.on{background:linear-gradient(135deg,var(--navy),var(--navy-2));border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(9,30,66,.18)}
+.anonbox{background:linear-gradient(135deg,#102348,#1b3b75);color:#fff;border-radius:13px;padding:13px}
+.anonbox p{margin:4px 0 0;font-size:12.5px;opacity:.86}
+
+/* CHAT */
+.chat{display:flex;flex-direction:column;min-height:0;order:1}
+.msgs{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:9px;background:#eaeff8}
+.bub{max-width:78%;padding:9px 13px 6px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(9,30,66,.06)}
+.bub .who{font-size:11.5px;font-weight:700;margin-bottom:3px;color:var(--navy-2)}
+.bub .meta{font-size:10.5px;opacity:.68;text-align:right;margin-top:4px}
+.bub.them{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,var(--navy-2),var(--navy-3));color:#fff;border-bottom-right-radius:4px}
+.bub.me .who,.bub.me .meta{color:rgba(255,255,255,.82)}
+.bub.orig{align-self:flex-start;background:#fff9e6;border:1px solid #eed99b;border-bottom-left-radius:4px;max-width:90%}
+.bub.orig .who{color:#8a6200}
+.sysmsg{align-self:center;font-size:12px;color:var(--muted);background:rgba(255,255,255,.8);padding:4px 12px;border-radius:999px}
+.chat-bar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:flex-end;background:#fff}
+.chat-bar textarea{resize:none;min-height:42px;max-height:140px;border-radius:21px;padding:10px 14px}
+.chat-bar button{
+  width:44px;height:44px;border-radius:50%;border:0;
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;
+  flex-shrink:0;display:grid;place-items:center;box-shadow:0 4px 12px rgba(9,30,66,.22);
+}
+.quick{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto;background:#fff}
+.quick button{border:1px solid var(--line);background:#f6f9ff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--navy-2);transition:background .18s}
+.quick button:hover{background:#e7effe}
+
+/* PANES (AUDIT, ADMINS, BRANDING) */
+.pane{padding:16px;overflow-y:auto;flex:1;max-width:1080px;width:100%;margin:0 auto}
+.card{background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);padding:20px;margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:16.5px;font-weight:800;color:var(--navy)}
+.card p.sub{margin:0 0 12px;color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+.tblwrap{overflow-x:auto}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end}
+
+/* BRANDING UPLOADER */
+.brand-preview-wrap{
+  display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+  padding:16px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy-2));
+  color:#fff;margin-bottom:16px;
+}
+.brand-preview-wrap .brand-mark{width:64px;height:64px;border-radius:16px}
+.brand-preview-wrap h4{margin:0;font-size:17px;font-weight:800}
+.brand-preview-wrap p{margin:3px 0 0;font-size:12.5px;opacity:.84}
+.dropzone{
+  border:2px dashed #b9caec;border-radius:14px;padding:22px;text-align:center;
+  background:#f7faff;cursor:pointer;transition:border-color .2s,background .2s;
+}
+.dropzone:hover,.dropzone.drag{border-color:var(--navy-3);background:#edf3ff}
+.dropzone input{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(9,22,48,.58);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50;padding:16px}
+.mcard{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:22px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.32);animation:fadeUp .26s var(--ease) both}
+.mcard h3{margin:0 0 6px;color:var(--navy)}
+.mcard .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.check{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-size:13px}
+.check input{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:var(--navy-2)}
+.idcard{background:#fff9e6;border:1.5px solid #eed99b;border-radius:13px;padding:14px;margin-top:10px}
+
+#toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+  background:#10203d;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.28s var(--ease);z-index:100;max-width:92vw;text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.bad{background:#b42b2b}#toast.ok{background:#0d7548}#toast.warn{background:#8a5900}
+
+@media(max-width:1100px){
+  .d-body{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow-y:auto}
+  .d-info{order:1;border-left:0;border-bottom:1px solid var(--line);overflow:visible}
+  .chat{order:2;min-height:420px}
+}
+@media(max-width:820px){
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .stats .stat:nth-child(n+4){display:none}
+  .split{grid-template-columns:1fr}
+  .detail{display:none}
+  #app.show-detail .detail{display:flex;position:fixed;inset:0;z-index:40;border-radius:0}
+  .d-head .back{display:inline-flex}
+  .topbar .me .em{display:none}
+  .grid4,.row2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ GİRİŞ ============ -->
+<div id="login">
+  <div class="lcard">
+    <div class="brand-mark lg" data-brand-logo>
+      <svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7Zm12 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>
+    </div>
+    <h1>TGT Admin Paneli</h1>
+    <p class="sub" data-brand-sub>BDU Hüquq Fakültəsi · Təklif və Şikayətlər Sistemi</p>
+    <div id="cfgWarn" class="notice bad hidden">Firebase konfiqurasiyası daxil edilməyib. <code>admin.html</code> faylında <code>firebaseConfig</code> obyektini doldurun.</div>
+    <form id="loginForm">
+      <label class="lbl" for="lEmail">E-poçt ünvanı</label>
+      <input id="lEmail" type="email" autocomplete="username" required placeholder="admin@bdu.edu.az">
+      <label class="lbl" for="lPass">Şifrə</label>
+      <input id="lPass" type="password" autocomplete="current-password" required placeholder="••••••••">
+      <button class="btn block" type="submit" id="lBtn">Daxil ol</button>
+      <div style="text-align:center;margin-top:12px"><button class="link" type="button" id="lReset">Şifrəni unutmusunuz?</button></div>
+    </form>
+    <div id="noAccess" class="hidden">
+      <div class="notice bad">Bu hesabın admin səlahiyyəti yoxdur və ya deaktiv edilib.</div>
+      <p style="font-size:13px;color:var(--muted)">İlk quraşdırma üçün: Firestore-da <code>admins</code> kolleksiyasında aşağıdakı UID ilə sənəd yaradın (<code>role: "superadmin"</code>, <code>active: true</code>).</p>
+      <div class="notice info mono" id="naUid" style="word-break:break-all"></div>
+      <button class="btn ghost block" id="naCopy" type="button">UID-ni kopyala</button>
+      <button class="btn block" id="naOut" type="button">Çıxış</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PANEL ============ -->
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="brand-mark" data-brand-logo>
+      <svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7Zm12 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>
+    </div>
+    <div><h1 data-brand-title>BDU Hüquq Fakültəsi</h1><small>TGT İdarəetmə Paneli</small></div>
+    <div class="sp"></div>
+    <div class="me"><div><b id="meName"></b> <span class="role" id="meRole"></span></div><div class="em" id="meEmail" style="opacity:.8"></div></div>
+    <button class="btn ghost sm" id="logout">Çıxış</button>
+  </div>
+
+  <div class="tabs">
+    <button data-tab="tickets" class="active">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Müraciətlər</span>
+    </button>
+    <button data-tab="branding">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      <span>Loqo və Görünüş</span>
+    </button>
+    <button data-tab="audit" class="super-only">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Audit jurnalı</span>
+    </button>
+    <button data-tab="admins" class="super-only">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Adminlər</span>
+    </button>
+  </div>
+
+  <!-- MÜRACİƏTLƏR -->
+  <section class="tab active" id="t-tickets">
+    <div class="stats" id="stats"></div>
+    <div class="filters">
+      <input id="fQ" placeholder="Kod, mövzu, ad, qrup və ya telefon üzrə axtarış…">
+      <select id="fMode"><option value="">Bütün rejimlər</option><option value="public">Anonim olmayan (Açıq)</option><option value="anonymous">Anonim</option></select>
+      <select id="fStatus"><option value="">Bütün statuslar</option><option value="new">Qəbul edildi (yeni)</option><option value="in_review">Baxılır</option><option value="resolved">Həll edildi</option></select>
+      <select id="fType"><option value="">Bütün növlər</option></select>
+      <select id="fCat"><option value="">Bütün kateqoriyalar</option></select>
+      <button class="btn ghost sm" id="csvBtn" title="Filtrlənmiş siyahını Excel üçün yüklə">CSV Yüklə</button>
+    </div>
+    <div class="split">
+      <div class="list" id="list"><div class="empty">Yüklənir…</div></div>
+      <div class="detail" id="detail"><div class="d-empty">Sol siyahıdan müraciət seçin</div></div>
+    </div>
+  </section>
+
+  <!-- LOQO VƏ GÖRÜNÜŞ -->
+  <section class="tab" id="t-branding">
+    <div class="pane">
+      <div class="card">
+        <h3>Loqo və Başlıq Tənzimləmələri</h3>
+        <p class="sub">Buradan yüklədiyiniz loqo şəkli və başlıq dərhal həm tələbə portalında (<code>index.html</code>), həm də admin panelində görünür. Əlavə server lazım deyil — şəkil avtomatik sıxılıb bazada saxlanılır.</p>
+
+        <div class="brand-preview-wrap">
+          <div class="brand-mark" id="bpLogo">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7Zm12 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>
+          </div>
+          <div>
+            <h4 id="bpTitle">BDU Hüquq Fakültəsi</h4>
+            <p id="bpSub">Tələbə Gənclər Təşkilatı · Təklif və Şikayətlər</p>
+          </div>
+        </div>
+
+        <label class="dropzone" id="logoDrop">
+          <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+          <div style="font-weight:700;color:var(--navy);margin-bottom:4px">Loqo şəkli seçmək üçün klikləyin və ya bura sürükləyin</div>
+          <div style="font-size:12.5px;color:var(--muted)">PNG, JPG, WEBP və ya SVG (şəffaf fonlu kvadrat PNG tövsiyə olunur)</div>
+        </label>
+
+        <div class="row2" style="margin-top:8px">
+          <div>
+            <label class="lbl" for="bTitleIn">Əsas başlıq</label>
+            <input id="bTitleIn" maxlength="100" value="BDU Hüquq Fakültəsi">
+          </div>
+          <div>
+            <label class="lbl" for="bSubIn">Alt başlıq</label>
+            <input id="bSubIn" maxlength="140" value="Tələbə Gənclər Təşkilatı · Təklif və Şikayətlər">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <button class="btn" type="button" id="saveBrandBtn">Yadda saxla və tətbiq et</button>
+          <button class="btn ghost" type="button" id="clearLogoBtn">Loqo şəklini sıfırla (standart tərəzi ikonu)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDİT -->
+  <section class="tab" id="t-audit">
+    <div class="pane">
+      <div class="card">
+        <h3>Məxfi məlumatların təmizlənməsi (180 gün)</h3>
+        <p class="sub">“Həll edildi” statusunda olan və son aktivliyindən 180 gündən çox keçmiş anonim müraciətlərin məxfi əlaqə qeydləri silinir. Müraciət mətni və statistika qalır.</p>
+        <div id="purgeInfo" style="font-size:13px;margin-bottom:10px"></div>
+        <button class="btn bad sm" id="purgeBtn">Köhnə məxfi qeydləri sil</button>
+      </div>
+      <div class="card">
+        <h3>Fövqəladə şəxsiyyət açma jurnalı</h3>
+        <p class="sub">Bu qeydlər dəyişdirilə və silinə bilməz.</p>
+        <div class="tblwrap"><table><thead><tr><th>Tarix</th><th>Admin</th><th>Müraciət</th><th>Səbəb</th><th>Əsaslandırma</th></tr></thead><tbody id="auditBody"><tr><td colspan="5" class="empty">Yüklənir…</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMİNLƏR -->
+  <section class="tab" id="t-admins">
+    <div class="pane">
+      <div class="card">
+        <h3>Yeni admin əlavə et</h3>
+        <p class="sub">Yeni hesab Firebase Authentication-da yaradılır. Şifrəni əməkdaşa təhlükəsiz şəkildə təqdim edin.</p>
+        <form id="addAdminForm" class="grid4">
+          <div><label class="lbl">Ad və soyad</label><input id="naName" required maxlength="100"></div>
+          <div><label class="lbl">E-poçt</label><input id="naEmail" type="email" required></div>
+          <div><label class="lbl">Şifrə (min. 6)</label><input id="naPass" type="text" required minlength="6" autocomplete="new-password"></div>
+          <div><label class="lbl">Rol</label><select id="naRole"><option value="operator">Operator</option><option value="superadmin">Superadmin (Sədr)</option></select></div>
+          <button class="btn" type="submit" id="naBtn">Əlavə et</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Admin heyəti</h3>
+        <div class="tblwrap"><table><thead><tr><th>Ad və soyad</th><th>E-poçt</th><th>Rol</th><th>Status</th><th></th></tr></thead><tbody id="adminsBody"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ BREAK-GLASS MODAL ============ -->
+<div class="modal hidden" id="bgModal">
+  <div class="mcard">
+    <div id="bgStep1">
+      <h3>Fövqəladə şəxsiyyəti aç</h3>
+      <p style="font-size:13px;color:var(--muted);margin:0">Müraciət: <b class="mono" id="bgCode"></b></p>
+      <div class="notice warn">Bu əməliyyat yalnız ciddi hallarda (təhlükəsizlik təhdidi, zorakılıq, ağır hüquq pozuntusu) icra edilməlidir. Kimin, nə vaxt və hansı səbəblə baxdığı <b>silinməz audit jurnalına</b> yazılır.</div>
+      <label class="lbl">Səbəb kateqoriyası</label>
+      <select id="bgCat">
+        <option value="">— Seçin —</option>
+        <option value="security_threat">Təhlükəsizlik təhdidi</option>
+        <option value="violence">Zorakılıq / təzyiq</option>
+        <option value="serious_violation">Ağır hüquq pozuntusu</option>
+        <option value="life_risk">Sağlamlıq / həyati təhlükə</option>
+        <option value="other_critical">Digər kritik hal</option>
+      </select>
+      <label class="lbl">Ətraflı əsaslandırma (min. 40 simvol)</label>
+      <textarea id="bgWhy" rows="4" maxlength="2000"></textarea>
+      <div style="font-size:12px;color:var(--muted);text-align:right" id="bgCnt">0/40</div>
+      <label class="check"><input type="checkbox" id="bgAck"><span>Bu əməliyyatın mənim adıma qeydə alınacağını və məlumatların yalnız problemin həlli üçün istifadə ediləcəyini təsdiqləyirəm.</span></label>
+      <div class="acts"><button class="btn ghost" data-close>Ləğv et</button><button class="btn bad" id="bgGo">Təsdiqlə və aç</button></div>
+    </div>
+    <div id="bgStep2" class="hidden">
+      <h3>Müraciət müəllifinin əlaqə məlumatları</h3>
+      <div class="idcard" id="bgId"></div>
+      <div class="notice info">Bu baxış audit jurnalına qeyd olundu. Məlumatları üçüncü şəxslərlə paylaşmayın.</div>
+      <div class="acts"><button class="btn" data-close>Bağla</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
+  sendPasswordResetEmail, createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
+  collection, query, orderBy, limit, onSnapshot, writeBatch, serverTimestamp, increment
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =========================================================
+   FIREBASE KONFİQURASİYASI (index.html ilə eyni olmalıdır)
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyDdwrt0qORP9Wap3NNP7fc0q_cZoYMGT9Q",
+  authDomain: "tgt-bdu.firebaseapp.com",
+  projectId: "tgt-bdu",
+  storageBucket: "tgt-bdu.firebasestorage.app",
+  messagingSenderId: "878778136",
+  appId: "1:878778136:web:57a859bd335ed34a91706d"
+};
+
+/* ---------- köməkçilər ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const TYPES = { teklif: "Təklif", sikayet: "Şikayət" };
+const LEGACY_TYPES = { teklif: "Təklif", sikayet: "Şikayət", sorgu: "Sorğu" };
+const CATS = { tedris: "Tədris", imtahan: "İmtahan", infrastruktur: "İnfrastruktur", huquqlar: "Tələbə hüquqları", tedbirler: "Tədbirlər", diger: "Digər" };
+const STATUS = { new: ["Qəbul edildi", "st-new"], in_review: ["Baxılır", "st-rev"], resolved: ["Həll edildi", "st-ok"] };
+const BG_REASONS = { security_threat: "Təhlükəsizlik təhdidi", violence: "Zorakılıq / təzyiq", serious_violation: "Ağır hüquq pozuntusu", life_risk: "Sağlamlıq / həyati təhlükə", other_critical: "Digər kritik hal" };
+const DEFAULT_SCALE_SVG = `<svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7Zm12 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>`;
+const BRAND_CACHE = "tgt_branding_v1";
+const QUICK = [
+  "Salam! Müraciətiniz qeydə alındı, TGT tərəfindən araşdırılır.",
+  "Zəhmət olmasa, məsələnin baş verdiyi tarixi və auditoriyanı dəqiqləşdirin.",
+  "Müraciətiniz fakültə rəhbərliyinə və aidiyyəti şöbəyə təqdim edildi.",
+  "Müraciətiniz üzrə tədbir görüldü və məsələ həll edildi. Təşəkkür edirik!"
+];
+
+let toastT;
+function toast(msg, kind = "") { const t = $("#toast"); t.textContent = msg; t.className = "show " + kind; clearTimeout(toastT); toastT = setTimeout(() => t.className = "", 3800); }
+const toDate = v => v?.toDate ? v.toDate() : (v ? new Date(v) : null);
+function fmtDate(v) { const d = toDate(v); if (!d || isNaN(d)) return ""; const p = n => String(n).padStart(2, "0"); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function ago(v) {
+  const d = toDate(v); if (!d) return ""; const s = (Date.now() - d) / 1000;
+  if (s < 60) return "indicə"; if (s < 3600) return Math.floor(s / 60) + " dəq"; if (s < 86400) return Math.floor(s / 3600) + " saat";
+  if (s < 604800) return Math.floor(s / 86400) + " gün"; return fmtDate(v).slice(0, 10);
+}
+function fmtPhone(p) { const m = /^\+994(\d{2})(\d{3})(\d{2})(\d{2})$/.exec(p || ""); return m ? `+994 ${m[1]} ${m[2]} ${m[3]} ${m[4]}` : (p || "—"); }
+function personHtml(p) {
+  const wa = (p.phone || "").replace(/\D/g, "");
+  return `<div class="kv">
+    <span>Ad soyad</span><b>${esc(p.fullName || "—")}</b>
+    <span>Qrup</span><b>${esc(p.groupNumber || "—")}</b>
+    <span>Telefon</span><span>${p.phone ? `<a href="tel:${esc(p.phone)}">${esc(fmtPhone(p.phone))}</a> · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : "—"}</span>
+    <span>E-poçt</span><span>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : "—"}</span>
+  </div>`;
+}
+Object.entries(TYPES).forEach(([k, v]) => $("#fType").insertAdjacentHTML("beforeend", `<option value="${k}">${v}</option>`));
+Object.entries(CATS).forEach(([k, v]) => $("#fCat").insertAdjacentHTML("beforeend", `<option value="${k}">${v}</option>`));
+
+/* ---------- Firebase ---------- */
+const configured = !String(firebaseConfig.apiKey).startsWith("YOUR_");
+let app, auth, db;
+if (configured) { app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app); }
+else { $("#cfgWarn").classList.remove("hidden"); $("#lBtn").disabled = true; }
+
+/* ---------- Dinamik Loqo və Görünüş ---------- */
+let draftLogoDataUrl = "";
+function renderLogoBox(el, dataUrl) {
+  if (!el) return;
+  if (dataUrl && String(dataUrl).startsWith("data:image/")) {
+    el.classList.add("has-img");
+    el.innerHTML = `<img alt="Loqo">`;
+    el.querySelector("img").src = dataUrl;
+  } else {
+    el.classList.remove("has-img");
+    el.innerHTML = DEFAULT_SCALE_SVG;
+  }
+}
+function applyBrandingEverywhere(b) {
+  const logo = b?.logoDataUrl || "";
+  const title = b?.orgTitle || "BDU Hüquq Fakültəsi";
+  const sub = b?.orgSubtitle || "Tələbə Gənclər Təşkilatı · Təklif və Şikayətlər";
+  $$("[data-brand-logo]").forEach(el => renderLogoBox(el, logo));
+  $$("[data-brand-title]").forEach(el => el.textContent = title);
+  $$("[data-brand-sub]").forEach(el => el.textContent = sub);
+  draftLogoDataUrl = logo;
+  renderLogoBox($("#bpLogo"), logo);
+  $("#bpTitle").textContent = title;
+  $("#bpSub").textContent = sub;
+  $("#bTitleIn").value = title;
+  $("#bSubIn").value = sub;
+}
+try { applyBrandingEverywhere(JSON.parse(localStorage.getItem(BRAND_CACHE))); } catch {}
+if (db) {
+  onSnapshot(doc(db, "settings", "branding"), snap => {
+    const data = snap.exists() ? snap.data() : { logoDataUrl: "", orgTitle: "BDU Hüquq Fakültəsi", orgSubtitle: "Tələbə Gənclər Təşkilatı · Təklif və Şikayətlər" };
+    applyBrandingEverywhere(data);
+    try { localStorage.setItem(BRAND_CACHE, JSON.stringify(data)); } catch {}
+  }, () => {});
+}
+
+async function compressLogoFile(file) {
+  if (!file || !file.type.startsWith("image/")) throw new Error("Yalnız şəkil faylı seçin.");
+  const bitmapUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => rej(new Error("Şəkil oxunmadı."));
+      i.src = bitmapUrl;
+    });
+    const maxDim = 256;
+    const scale = Math.min(1, maxDim / Math.max(img.width || 256, img.height || 256));
+    const w = Math.max(1, Math.round((img.width || 256) * scale));
+    const h = Math.max(1, Math.round((img.height || 256) * scale));
+    const cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    let dataUrl = cv.toDataURL("image/png");
+    if (dataUrl.length > 350000) dataUrl = cv.toDataURL("image/webp", 0.86);
+    if (dataUrl.length > 380000) throw new Error("Şəkil həcmi çox böyükdür, daha sadə loqo seçin.");
+    return dataUrl;
+  } finally {
+    URL.revokeObjectURL(bitmapUrl);
+  }
+}
+
+async function handleLogoPick(file) {
+  if (!file) return;
+  try {
+    draftLogoDataUrl = await compressLogoFile(file);
+    renderLogoBox($("#bpLogo"), draftLogoDataUrl);
+    toast("Loqo seçildi — tətbiq etmək üçün “Yadda saxla” düyməsini basın.", "info");
+  } catch (err) {
+    toast(err.message || "Şəkil emal edilmədi.", "bad");
+  }
+}
+$("#logoInput").addEventListener("change", e => handleLogoPick(e.target.files?.[0]));
+const dz = $("#logoDrop");
+["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
+["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag"); }));
+dz.addEventListener("drop", e => handleLogoPick(e.dataTransfer?.files?.[0]));
+$("#bTitleIn").addEventListener("input", e => $("#bpTitle").textContent = e.target.value.trim() || "BDU Hüquq Fakültəsi");
+$("#bSubIn").addEventListener("input", e => $("#bpSub").textContent = e.target.value.trim() || "Tələbə Gənclər Təşkilatı");
+$("#clearLogoBtn").addEventListener("click", () => {
+  draftLogoDataUrl = "";
+  renderLogoBox($("#bpLogo"), "");
+  toast("Loqo sıfırlandı — təsdiqləmək üçün “Yadda saxla” basın.");
+});
+$("#saveBrandBtn").addEventListener("click", async () => {
+  const orgTitle = $("#bTitleIn").value.trim();
+  const orgSubtitle = $("#bSubIn").value.trim();
+  if (orgTitle.length < 2 || orgSubtitle.length < 2) return toast("Başlıq və alt başlığı doldurun.", "bad");
+  const btn = $("#saveBrandBtn"); btn.disabled = true;
+  try {
+    await setDoc(doc(db, "settings", "branding"), {
+      logoDataUrl: draftLogoDataUrl || "",
+      orgTitle,
+      orgSubtitle,
+      updatedAt: serverTimestamp(),
+      updatedBy: me.uid
+    });
+    toast("Loqo və başlıq hər iki səhifədə yeniləndi!", "ok");
+  } catch (err) {
+    console.error(err);
+    toast("Yadda saxlamaq alınmadı. Yenilənmiş firestore.rules faylını Publish etdiyinizdən əmin olun.", "bad");
+  } finally { btn.disabled = false; }
+});
+
+let me = null, tickets = [], selectedId = null, unsubs = [], detailUnsubs = [], msgs = [], statFilter = "";
+const isSuper = () => me?.role === "superadmin";
+
+/* ---------- giriş / çıxış ---------- */
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("#lBtn"); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  try { await signInWithEmailAndPassword(auth, $("#lEmail").value.trim(), $("#lPass").value); }
+  catch (err) {
+    const m = { "auth/invalid-credential": "E-poçt və ya şifrə yanlışdır.", "auth/wrong-password": "E-poçt və ya şifrə yanlışdır.", "auth/user-not-found": "E-poçt və ya şifrə yanlışdır.", "auth/too-many-requests": "Çox sayda cəhd. Bir qədər sonra yenidən yoxlayın.", "auth/invalid-email": "E-poçt düzgün deyil.", "auth/network-request-failed": "İnternet bağlantısını yoxlayın." };
+    toast(m[err.code] || "Giriş alınmadı: " + err.code, "bad");
+  } finally { btn.disabled = false; btn.textContent = "Daxil ol"; }
+});
+$("#lReset").addEventListener("click", async () => {
+  const em = $("#lEmail").value.trim();
+  if (!em) return toast("Əvvəlcə e-poçt ünvanınızı yazın.", "warn");
+  try { await sendPasswordResetEmail(auth, em); toast("Şifrə bərpa keçidi e-poçtunuza göndərildi.", "ok"); }
+  catch { toast("Göndərmək alınmadı. E-poçtu yoxlayın.", "bad"); }
+});
+$("#logout").addEventListener("click", () => signOut(auth));
+$("#naOut").addEventListener("click", () => signOut(auth));
+$("#naCopy").addEventListener("click", () => navigator.clipboard?.writeText($("#naUid").textContent).then(() => toast("UID kopyalandı", "ok")));
+
+function teardown() { unsubs.forEach(u => u()); unsubs = []; closeDetail(); tickets = []; me = null; }
+if (configured) onAuthStateChanged(auth, async user => {
+  teardown();
+  if (!user) {
+    $("#app").classList.add("hidden"); $("#login").classList.remove("hidden");
+    $("#loginForm").classList.remove("hidden"); $("#noAccess").classList.add("hidden");
+    document.title = "TGT Admin Paneli · BDU Hüquq";
+    return;
+  }
+  let a = null;
+  try { const s = await getDoc(doc(db, "admins", user.uid)); if (s.exists()) a = s.data(); } catch (e) { console.warn(e); }
+  if (!a || a.active !== true) {
+    $("#loginForm").classList.add("hidden"); $("#noAccess").classList.remove("hidden");
+    $("#naUid").textContent = user.uid;
+    return;
+  }
+  me = { uid: user.uid, email: user.email, fullName: a.fullName || user.email, role: a.role };
+  $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
+  $("#meName").textContent = me.fullName; $("#meEmail").textContent = me.email;
+  $("#meRole").textContent = isSuper() ? "SUPERADMIN" : "OPERATOR";
+  $$(".super-only").forEach(el => el.classList.toggle("hidden", !isSuper()));
+  switchTab("tickets");
+  startTickets();
+  if (isSuper()) { startAudit(); startAdmins(); }
+});
+
+/* ---------- tablar ---------- */
+function switchTab(t) {
+  $$(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  $$(".tab").forEach(s => s.classList.toggle("active", s.id === "t-" + t));
+  if (t === "audit") renderPurgeInfo();
+}
+$(".tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) switchTab(b.dataset.tab); });
+
+/* ---------- müraciətlər ---------- */
+let firstLoad = true, prevUnread = 0;
+function startTickets() {
+  firstLoad = true;
+  unsubs.push(onSnapshot(query(collection(db, "tickets"), orderBy("lastActivityAt", "desc"), limit(1000)), qs => {
+    tickets = qs.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }));
+    const unread = tickets.reduce((a, t) => a + (t.unreadForAdmin || 0), 0);
+    if (!firstLoad && unread > prevUnread) beep();
+    prevUnread = unread; firstLoad = false;
+    document.title = (unread ? `(${unread}) ` : "") + "TGT Admin Paneli";
+    renderStats(); renderList();
+    if (selectedId) {
+      if (!tickets.find(t => t.id === selectedId)) closeDetail();
+      else { renderDetailInfo(); renderMsgs(); markRead(); }
+    }
+  }, err => { console.error(err); toast("Müraciətləri yükləmək alınmadı (icazə yoxdur?).", "bad"); }));
+}
+function renderStats() {
+  const c = s => tickets.filter(t => t.status === s).length;
+  const unreadT = tickets.filter(t => t.unreadForAdmin > 0).length;
+  const items = [["", "Ümumi", tickets.length], ["new", "Yeni", c("new")], ["in_review", "Baxılır", c("in_review")], ["resolved", "Həll edildi", c("resolved")], ["unread", "Oxunmamış", unreadT]];
+  $("#stats").innerHTML = items.map(([k, l, n]) => `<div class="stat ${statFilter === k && k ? "on" : ""}" data-sf="${k}"><small>${l}</small><b>${n}</b></div>`).join("");
+}
+$("#stats").addEventListener("click", e => {
+  const s = e.target.closest("[data-sf]"); if (!s) return;
+  const k = s.dataset.sf;
+  if (k === "unread") { statFilter = statFilter === "unread" ? "" : "unread"; $("#fStatus").value = ""; }
+  else { statFilter = ""; $("#fStatus").value = k; }
+  renderStats(); renderList();
+});
+["fQ", "fMode", "fStatus", "fType", "fCat"].forEach(id => $("#" + id).addEventListener("input", () => { if (id === "fStatus") statFilter = ""; renderStats(); renderList(); }));
+function filtered() {
+  const q = $("#fQ").value.trim().toLowerCase(), m = $("#fMode").value, s = $("#fStatus").value, ty = $("#fType").value, c = $("#fCat").value;
+  return tickets.filter(t => {
+    if (m && t.mode !== m) return false;
+    if (s && t.status !== s) return false;
+    if (ty && t.type !== ty) return false;
+    if (c && t.category !== c) return false;
+    if (statFilter === "unread" && !(t.unreadForAdmin > 0)) return false;
+    if (q) {
+      const p = t.publicSender || {};
+      const hay = [t.trackingCode, t.subject, t.body, p.fullName, p.groupNumber, p.phone, p.email].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function renderList() {
+  const list = filtered();
+  if (!list.length) { $("#list").innerHTML = `<div class="empty">${tickets.length ? "Filtrə uyğun müraciət tapılmadı." : "Hələ müraciət daxil olmayıb."}</div>`; return; }
+  $("#list").innerHTML = list.map(t => {
+    const [sl, sc] = STATUS[t.status] || STATUS.new;
+    return `<div class="item ${t.id === selectedId ? "sel" : ""} ${t.unreadForAdmin > 0 ? "has-unread" : ""}" data-id="${t.id}">
+      <div class="r1"><b>${esc(t.trackingCode)}</b><span class="badge ${t.mode === "anonymous" ? "md-anon" : "md-pub"}">${t.mode === "anonymous" ? "Anonim" : "Açıq"}</span>${t.unreadForAdmin > 0 ? `<span class="unread">${t.unreadForAdmin}</span>` : ""}<span class="t">${ago(t.lastActivityAt)}</span></div>
+      <div class="subj">${esc(t.subject)}</div>
+      <div class="r3"><span class="badge ${sc}">${sl}</span><span>${esc(LEGACY_TYPES[t.type] || t.type)} · ${esc(CATS[t.category] || t.category)}</span><span>· ${t.mode === "anonymous" ? "Anonim istifadəçi" : esc(t.publicSender?.fullName || "")}</span></div>
+    </div>`;
+  }).join("");
+}
+$("#list").addEventListener("click", e => { const it = e.target.closest("[data-id]"); if (it) openDetail(it.dataset.id); });
+
+/* ---------- detal və çat ---------- */
+function closeDetail() {
+  detailUnsubs.forEach(u => u()); detailUnsubs = []; selectedId = null; msgs = [];
+  $("#detail").innerHTML = '<div class="d-empty">Sol siyahıdan müraciət seçin</div>';
+  $("#app").classList.remove("show-detail");
+  $$(".item.sel").forEach(x => x.classList.remove("sel"));
+}
+function openDetail(id) {
+  closeDetail(); selectedId = id;
+  $$(".item").forEach(x => x.classList.toggle("sel", x.dataset.id === id));
+  $("#app").classList.add("show-detail");
+  $("#detail").innerHTML = `
+    <div class="d-head" id="dHead"></div>
+    <div class="d-body">
+      <div class="d-info" id="dInfo"></div>
+      <div class="chat">
+        <div class="msgs" id="dMsgs"><div class="sysmsg">Yüklənir…</div></div>
+        <div class="quick">${QUICK.map((q, i) => `<button data-q="${i}" title="${esc(q)}">${esc(q.slice(0, 34))}…</button>`).join("")}</div>
+        <form class="chat-bar" id="dForm">
+          <textarea id="dInput" rows="1" maxlength="2000" placeholder="Cavab yazın… (Enter — göndər, Shift+Enter — yeni sətir)"></textarea>
+          <button type="submit" title="Göndər">
+            <svg class="ico" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>`;
+  renderDetailInfo();
+  detailUnsubs.push(onSnapshot(query(collection(db, "tickets", id, "messages"), orderBy("createdAt", "asc")), qs => {
+    msgs = qs.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })); renderMsgs();
+  }, err => console.error(err)));
+  const inp = $("#dInput");
+  inp.addEventListener("input", () => { inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight, 140) + "px"; });
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); $("#dForm").requestSubmit(); } });
+  $("#dForm").addEventListener("submit", e => { e.preventDefault(); sendMsg(); });
+  $(".quick").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) { inp.value = QUICK[+b.dataset.q]; inp.focus(); inp.dispatchEvent(new Event("input")); } });
+  markRead();
+}
+const cur = () => tickets.find(t => t.id === selectedId);
+function markRead() {
+  const t = cur();
+  if (t && t.unreadForAdmin > 0 && document.visibilityState === "visible")
+    updateDoc(doc(db, "tickets", t.id), { unreadForAdmin: 0 }).catch(e => console.warn(e));
+}
+document.addEventListener("visibilitychange", markRead);
+function renderDetailInfo() {
+  const t = cur(); if (!t || !$("#dInfo")) return;
+  const [sl, sc] = STATUS[t.status] || STATUS.new;
+  $("#dHead").innerHTML = `<button class="back" id="dBack" aria-label="Geri"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><b class="code">${esc(t.trackingCode)}</b>
+    <span class="badge ${t.mode === "anonymous" ? "md-anon" : "md-pub"}">${t.mode === "anonymous" ? "Anonim" : "Açıq"}</span>
+    <span class="badge ${sc}">${sl}</span><span style="margin-left:auto;font-size:12px;color:var(--muted)">${fmtDate(t.createdAt)}</span>`;
+  $("#dBack").onclick = closeDetail;
+  let sender;
+  if (t.mode === "public") sender = personHtml(t.publicSender || {});
+  else {
+    const hasVault = t.hasVault !== false && t.consentAccepted !== false;
+    sender = `<div class="anonbox"><b>Anonim istifadəçi</b><p>${hasVault ? "Məxfi əlaqə qeydi qorunan bazada mövcuddur (operatorlara qapalıdır)." : "Göndərən heç bir əlaqə məlumatı qeyd etməyib (tam anonim)."}</p></div>`;
+    if (t.vaultPurged) sender += `<div class="notice info">Məxfi şəxsiyyət qeydi 180 günlük qaydaya əsasən silinib.</div>`;
+    else if (hasVault && isSuper()) sender += `<button class="btn bad sm" style="margin-top:10px;width:100%" id="bgOpen">Fövqəladə Şəxsiyyəti Aç</button>`;
+    else if (hasVault) sender += `<div style="font-size:12px;color:var(--muted);margin-top:8px">Ciddi hallarda yalnız TGT Sədri (superadmin) şəxsiyyəti aça bilər.</div>`;
+  }
+  $("#dInfo").innerHTML = `
+    <h4>Status</h4>
+    <div class="statusbtns">${Object.entries(STATUS).map(([k, [l]]) => `<button data-st="${k}" class="${t.status === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    <h4>Müraciət detalları</h4>
+    <div class="kv"><span>Növ</span><b>${esc(LEGACY_TYPES[t.type] || t.type)}</b><span>Kateqoriya</span><b>${esc(CATS[t.category] || t.category)}</b><span>Göndərilib</span><span>${fmtDate(t.createdAt)}</span><span>Son aktivlik</span><span>${fmtDate(t.lastActivityAt)}</span></div>
+    <h4>Göndərən</h4>${sender}
+    ${isSuper() ? `<h4>İdarəetmə</h4><button class="btn ghost sm" id="delBtn" style="color:var(--bad)">Müraciəti tam sil</button>` : ""}`;
+  $$("#dInfo [data-st]").forEach(b => b.onclick = () => setStatus(b.dataset.st));
+  $("#bgOpen") && ($("#bgOpen").onclick = () => openBreakGlass(t));
+  $("#delBtn") && ($("#delBtn").onclick = () => deleteTicket(t));
+}
+function renderMsgs() {
+  const t = cur(), box = $("#dMsgs"); if (!t || !box) return;
+  const near = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+  const sender = t.mode === "anonymous" ? "Anonim istifadəçi" : (t.publicSender?.fullName || "Tələbə");
+  let html = `<div class="bub orig"><div class="who">${esc(sender)} · Müraciət mətni</div><b>${esc(t.subject)}</b>\n${esc(t.body)}<div class="meta">${fmtDate(t.createdAt)}</div></div>`;
+  html += msgs.map(m => m.senderRole === "admin"
+    ? `<div class="bub me"><div class="who">TGT Admin</div>${esc(m.text)}<div class="meta">${fmtDate(m.createdAt)}</div></div>`
+    : `<div class="bub them"><div class="who">${esc(sender)}</div>${esc(m.text)}<div class="meta">${fmtDate(m.createdAt)}</div></div>`).join("");
+  if (!msgs.length) html += `<div class="sysmsg">Hələ yazışma yoxdur — ilk cavabı yazın.</div>`;
+  box.innerHTML = html;
+  if (near || box.dataset.for !== t.id) { box.scrollTop = box.scrollHeight; box.dataset.for = t.id; }
+}
+async function sendMsg() {
+  const t = cur(), inp = $("#dInput"); const text = inp.value.trim();
+  if (!t || !text) return;
+  inp.value = ""; inp.style.height = "auto";
+  try {
+    const b = writeBatch(db);
+    b.set(doc(collection(db, "tickets", t.id, "messages")), { senderRole: "admin", text: text.slice(0, 2000), adminUid: me.uid, createdAt: serverTimestamp() });
+    const upd = { unreadForStudent: increment(1), lastActivityAt: serverTimestamp(), lastSender: "admin" };
+    if (t.status === "new") upd.status = "in_review";
+    b.update(doc(db, "tickets", t.id), upd);
+    await b.commit();
+  } catch (e) { console.error(e); inp.value = text; toast("Mesaj göndərilmədi.", "bad"); }
+}
+async function setStatus(s) {
+  const t = cur(); if (!t || t.status === s) return;
+  try { await updateDoc(doc(db, "tickets", t.id), { status: s }); toast("Status yeniləndi: " + STATUS[s][0], "ok"); }
+  catch (e) { console.error(e); toast("Status dəyişdirilmədi.", "bad"); }
+}
+async function deleteTicket(t) {
+  if (!confirm(`${t.trackingCode} müraciəti, bütün yazışmalar${t.mode === "anonymous" ? " və məxfi şəxsiyyət qeydi" : ""} birdəfəlik silinsin?`)) return;
+  try {
+    const ms = await getDocs(collection(db, "tickets", t.id, "messages"));
+    for (let i = 0; i < ms.docs.length; i += 400) {
+      const b = writeBatch(db); ms.docs.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit();
+    }
+    if (t.mode === "anonymous") await deleteDoc(doc(db, "vault_identities", t.id)).catch(() => {});
+    await deleteDoc(doc(db, "tickets", t.id));
+    toast("Müraciət silindi.", "ok"); closeDetail();
+  } catch (e) { console.error(e); toast("Silmək alınmadı.", "bad"); }
+}
+
+/* ---------- Break-Glass ---------- */
+let bgTicket = null;
+function openBreakGlass(t) {
+  bgTicket = t;
+  $("#bgCode").textContent = t.trackingCode; $("#bgCat").value = ""; $("#bgWhy").value = ""; $("#bgAck").checked = false; $("#bgCnt").textContent = "0/40";
+  $("#bgStep1").classList.remove("hidden"); $("#bgStep2").classList.add("hidden"); $("#bgModal").classList.remove("hidden");
+}
+$("#bgWhy").addEventListener("input", e => $("#bgCnt").textContent = `${e.target.value.trim().length}/40`);
+$("#bgModal").addEventListener("click", e => { if (e.target.id === "bgModal" || e.target.closest("[data-close]")) { $("#bgModal").classList.add("hidden"); $("#bgId").innerHTML = ""; bgTicket = null; } });
+$("#bgGo").addEventListener("click", async () => {
+  const t = bgTicket, cat = $("#bgCat").value, why = $("#bgWhy").value.trim();
+  if (!t) return;
+  if (!BG_REASONS[cat]) return toast("Səbəb kateqoriyasını seçin.", "bad");
+  if (why.length < 40) return toast("Əsaslandırma ən azı 40 simvol olmalıdır.", "bad");
+  if (!$("#bgAck").checked) return toast("Təsdiq qutusunu işarələyin.", "bad");
+  const btn = $("#bgGo"); btn.disabled = true;
+  try {
+    const log = { ticketId: t.id, trackingCode: t.trackingCode, adminUid: me.uid, adminEmail: me.email, reasonCategory: cat, justification: why, accessedAt: serverTimestamp() };
+    const grantRef = doc(db, "break_glass_logs", `${t.id}__${me.uid}`);
+    const g = await getDoc(grantRef);
+    if (g.exists()) await addDoc(collection(db, "break_glass_logs"), log);
+    else await setDoc(grantRef, log);
+    const v = await getDoc(doc(db, "vault_identities", t.id));
+    $("#bgId").innerHTML = v.exists() ? personHtml(v.data()) + `<div style="font-size:12px;color:var(--muted);margin-top:8px">Qeyd tarixi: ${fmtDate(v.data().createdAt)}</div>` : "Məxfi əlaqə qeydi tapılmadı (göndərən boş buraxmış və ya silinmiş ola bilər).";
+    $("#bgStep1").classList.add("hidden"); $("#bgStep2").classList.remove("hidden");
+  } catch (e) { console.error(e); toast("Əməliyyat alınmadı: " + (e.code || e.message), "bad"); }
+  finally { btn.disabled = false; }
+});
+
+/* ---------- Audit ---------- */
+function startAudit() {
+  unsubs.push(onSnapshot(query(collection(db, "break_glass_logs"), orderBy("accessedAt", "desc"), limit(300)), qs => {
+    $("#auditBody").innerHTML = qs.empty ? `<tr><td colspan="5" class="empty">Hələ heç bir fövqəladə açılış olmayıb.</td></tr>` :
+      qs.docs.map(d => { const l = d.data({ serverTimestamps: "estimate" }); return `<tr><td style="white-space:nowrap">${fmtDate(l.accessedAt)}</td><td>${esc(l.adminEmail)}</td><td class="mono">${esc(l.trackingCode)}</td><td>${esc(BG_REASONS[l.reasonCategory] || l.reasonCategory)}</td><td>${esc(l.justification)}</td></tr>`; }).join("");
+  }, e => console.error(e)));
+}
+const purgeCandidates = () => tickets.filter(t => t.mode === "anonymous" && t.hasVault !== false && t.status === "resolved" && !t.vaultPurged && toDate(t.lastActivityAt) && (Date.now() - toDate(t.lastActivityAt)) > 180 * 864e5);
+function renderPurgeInfo() { const n = purgeCandidates().length; $("#purgeInfo").innerHTML = n ? `Silinməyə uyğun qeyd sayı: <b>${n}</b>` : "Hazırda silinməli qeyd yoxdur."; $("#purgeBtn").disabled = !n; }
+$("#purgeBtn").addEventListener("click", async () => {
+  const list = purgeCandidates(); if (!list.length) return;
+  if (!confirm(`${list.length} anonim müraciətin məxfi şəxsiyyət qeydi birdəfəlik silinsin?`)) return;
+  let ok = 0;
+  for (const t of list) {
+    try { await deleteDoc(doc(db, "vault_identities", t.id)); await updateDoc(doc(db, "tickets", t.id), { vaultPurged: true }); ok++; }
+    catch (e) { console.error(e); }
+  }
+  toast(`${ok} qeyd silindi.`, "ok"); renderPurgeInfo();
+});
+
+/* ---------- Adminlər ---------- */
+function startAdmins() {
+  unsubs.push(onSnapshot(collection(db, "admins"), qs => {
+    $("#adminsBody").innerHTML = qs.docs.map(d => {
+      const a = d.data(), self = d.id === me.uid;
+      return `<tr><td>${esc(a.fullName)}${self ? " <small>(siz)</small>" : ""}</td><td>${esc(a.email)}</td>
+        <td>${self ? (a.role === "superadmin" ? "Superadmin" : "Operator") : `<select data-role="${d.id}" style="width:auto;padding:6px 30px 6px 8px"><option value="operator" ${a.role === "operator" ? "selected" : ""}>Operator</option><option value="superadmin" ${a.role === "superadmin" ? "selected" : ""}>Superadmin</option></select>`}</td>
+        <td>${a.active ? '<span class="badge st-ok">Aktiv</span>' : '<span class="badge st-new" style="background:#fdecec;color:#8c1d1d">Deaktiv</span>'}</td>
+        <td>${self ? "" : `<button class="btn ghost sm" data-toggle="${d.id}" data-active="${a.active ? 1 : 0}">${a.active ? "Deaktiv et" : "Aktiv et"}</button>`}</td></tr>`;
+    }).join("");
+  }, e => console.error(e)));
+}
+$("#adminsBody").addEventListener("change", async e => {
+  const s = e.target.closest("[data-role]"); if (!s) return;
+  try { await updateDoc(doc(db, "admins", s.dataset.role), { role: s.value }); toast("Rol yeniləndi.", "ok"); } catch (err) { console.error(err); toast("Yeniləmək alınmadı.", "bad"); }
+});
+$("#adminsBody").addEventListener("click", async e => {
+  const b = e.target.closest("[data-toggle]"); if (!b) return;
+  try { await updateDoc(doc(db, "admins", b.dataset.toggle), { active: b.dataset.active !== "1" }); } catch (err) { console.error(err); toast("Yeniləmək alınmadı.", "bad"); }
+});
+$("#addAdminForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("#naName").value.trim(), email = $("#naEmail").value.trim().toLowerCase(), pass = $("#naPass").value, role = $("#naRole").value;
+  if (name.length < 2 || pass.length < 6) return toast("Ad və şifrəni düzgün daxil edin.", "bad");
+  const btn = $("#naBtn"); btn.disabled = true;
+  const sec = initializeApp(firebaseConfig, "secondary-" + Date.now());
+  try {
+    const secAuth = getAuth(sec);
+    const cred = await createUserWithEmailAndPassword(secAuth, email, pass);
+    await setDoc(doc(db, "admins", cred.user.uid), { email, fullName: name, role, active: true, createdAt: serverTimestamp(), createdBy: me.uid });
+    await signOut(secAuth);
+    e.target.reset(); toast("Admin əlavə edildi.", "ok");
+  } catch (err) {
+    console.error(err);
+    const m = { "auth/email-already-in-use": "Bu e-poçtla hesab artıq mövcuddur. UID-ni Firebase Console-dan götürüb admins kolleksiyasına əlavə edin.", "auth/weak-password": "Şifrə çox zəifdir.", "auth/invalid-email": "E-poçt düzgün deyil." };
+    toast(m[err.code] || "Əlavə etmək alınmadı: " + (err.code || err.message), "bad");
+  } finally { btn.disabled = false; deleteApp(sec).catch(() => {}); }
+});
+
+/* ---------- CSV ixrac ---------- */
+$("#csvBtn").addEventListener("click", () => {
+  const rows = [["İzləmə kodu", "Rejim", "Növ", "Kateqoriya", "Mövzu", "Mətn", "Status", "Ad soyad", "Qrup", "Telefon", "E-poçt", "Göndərilib", "Son aktivlik"]];
+  filtered().forEach(t => { const p = t.publicSender || {}; rows.push([t.trackingCode, t.mode === "anonymous" ? "Anonim" : "Açıq", LEGACY_TYPES[t.type] || t.type, CATS[t.category], t.subject, t.body, STATUS[t.status]?.[0], p.fullName || "", p.groupNumber || "", p.phone || "", p.email || "", fmtDate(t.createdAt), fmtDate(t.lastActivityAt)]); });
+  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `tgt-muracietler-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
+});
+
+/* ---------- yeni mesaj səsi ---------- */
+let actx;
+function beep() {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.value = 880; g.gain.setValueAtTime(.15, actx.currentTime); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + .35);
+    o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + .35);
+  } catch {}
+}
+</script>
+</body>
+</html>

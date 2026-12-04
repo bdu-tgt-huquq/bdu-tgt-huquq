@@ -3,259 +3,499 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0b2a5b" />
+<meta name="theme-color" content="#0a1f44" />
 <meta name="description" content="BDU Hüquq Fakültəsi Tələbə Gənclər Təşkilatı — Təklif və Şikayətlər Sistemi" />
 <title>BDU Hüquq TGT · Təklif və Şikayətlər</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0b2a5b;--navy-2:#16408a;--gold:#c9a227;--gold-2:#f3e2a6;
-  --bg:#eef2f8;--card:#fff;--text:#18213a;--muted:#67728c;--line:#dde3ee;
-  --ok:#17935a;--warn:#c27c00;--bad:#d23f3f;
-  --radius:16px;--shadow:0 6px 24px rgba(11,42,91,.08);
+  --navy:#091e42;--navy-2:#12387a;--navy-3:#1d52b8;
+  --gold:#d4a528;--gold-light:#f9eec8;--gold-glow:rgba(212,165,40,.22);
+  --bg:#f2f5fb;--card:#ffffff;--text:#0f1c35;--muted:#5b6987;--line:#dfe6f2;
+  --ok:#0f9d62;--warn:#c87d0a;--bad:#d93838;
+  --radius:18px;
+  --shadow-sm:0 2px 10px rgba(9,30,66,.05);
+  --shadow:0 10px 30px rgba(9,30,66,.08);
+  --shadow-lg:0 18px 44px rgba(9,30,66,.14);
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45;min-height:100vh;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-.app{max-width:640px;margin:0 auto}
-header.top{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:18px 18px 22px;border-radius:0 0 22px 22px;box-shadow:var(--shadow)}
-.brand{display:flex;gap:12px;align-items:center}
-.logo{width:50px;height:50px;border-radius:14px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;letter-spacing:.5px;flex-shrink:0;font-size:15px}
-.brand h1{font-size:17px;margin:0}
-.brand p{margin:2px 0 0;font-size:12.5px;opacity:.85}
-main{padding:16px}
-.view{display:none;animation:fade .25s ease}
-.view.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
-h2{font-size:19px;margin:0 0 4px}
-h3.sec{font-size:15px;margin:18px 0 2px;color:var(--navy);display:flex;align-items:center;gap:8px}
-h3.sec:first-child{margin-top:0}
+body{
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(circle at 50% -10%,#dce7fb 0%,var(--bg) 52%);
+  color:var(--text);font-size:15px;line-height:1.5;min-height:100vh;
+  padding-bottom:calc(94px + env(safe-area-inset-bottom));
+}
+.app{max-width:660px;margin:0 auto}
+svg.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* HEADER */
+header.top{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,var(--navy-3) 100%);
+  color:#fff;padding:22px 20px 26px;border-radius:0 0 26px 26px;
+  box-shadow:var(--shadow-lg);
+}
+header.top::before{
+  content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+  background:radial-gradient(circle,rgba(212,165,40,.28),transparent 70%);
+  pointer-events:none;
+}
+header.top::after{
+  content:"";position:absolute;left:20px;right:20px;bottom:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7;
+}
+.brand{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.logo{
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(145deg,#e5bc47,var(--gold));
+  color:var(--navy);display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.5);
+  overflow:hidden;border:1.5px solid rgba(255,255,255,.28);
+  transition:transform .35s var(--ease);
+}
+.logo.has-img{background:#fff;padding:3px}
+.logo img{width:100%;height:100%;object-fit:contain;border-radius:12px;display:block}
+.logo svg{width:28px;height:28px;stroke:var(--navy);stroke-width:1.9;fill:none}
+.brand-txt h1{font-size:18px;font-weight:800;margin:0;letter-spacing:-.2px}
+.brand-txt p{margin:3px 0 0;font-size:12.5px;color:rgba(255,255,255,.84);font-weight:500}
+
+main{padding:18px 16px}
+.view{display:none}
+.view.active{display:block;animation:viewIn .38s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);border:1px solid rgba(223,230,242,.75);
+  padding:20px;margin-bottom:14px;
+}
+.hero-card{
+  background:linear-gradient(180deg,#ffffff 0%,#f8faff 100%);
+  border-left:4px solid var(--gold);
+}
+h2{font-size:19px;font-weight:800;margin:0 0 4px;letter-spacing:-.25px;color:var(--navy)}
+h3.sec{
+  font-size:13px;text-transform:uppercase;letter-spacing:.7px;
+  margin:22px 0 6px;color:var(--navy-2);font-weight:800;
+  display:flex;align-items:center;gap:8px;
+}
+h3.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+h3.sec:first-of-type{margin-top:14px}
 .sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
-.choice{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);margin-bottom:12px;cursor:pointer;border:2px solid transparent;transition:.15s;text-decoration:none;color:inherit}
-.choice:hover{border-color:var(--gold-2)}
-.choice:active{transform:scale(.99)}
-.choice .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:23px;flex-shrink:0}
-.choice h3{margin:0 0 3px;font-size:16px}
-.choice p{margin:0;color:var(--muted);font-size:13px}
-.choice .arr{margin-left:auto;align-self:center;color:#a7b1c6;font-size:22px}
-.ic.blue{background:#e6eeff}.ic.dark{background:#1f2a44}.ic.gold{background:#fff4d6}
-.field label.lbl{display:block;font-weight:600;font-size:13.5px;margin:12px 0 6px}
-.req{color:var(--bad)}
-input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fbfcfe;color:var(--text);outline:none;transition:.15s;-webkit-appearance:none;appearance:none}
+
+/* CHOICE CARDS */
+.choice{
+  display:flex;gap:15px;align-items:center;padding:18px;
+  border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);
+  margin-bottom:12px;cursor:pointer;border:1.5px solid var(--line);
+  text-decoration:none;color:inherit;position:relative;overflow:hidden;
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s var(--ease);
+}
+.choice:nth-child(2){animation:viewIn .42s .04s var(--ease) both}
+.choice:nth-child(3){animation:viewIn .42s .09s var(--ease) both}
+.choice:nth-child(4){animation:viewIn .42s .14s var(--ease) both}
+.choice:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#b8caec}
+.choice:active{transform:scale(.985)}
+.choice .ic{
+  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;
+  transition:transform .28s var(--ease);
+}
+.choice:hover .ic{transform:scale(1.06)}
+.choice .ic svg{width:24px;height:24px}
+.ic.blue{background:linear-gradient(135deg,#e7effe,#d3e3fd);color:var(--navy-2)}
+.ic.dark{background:linear-gradient(135deg,#10264e,#1c3e7e);color:#f3d26b}
+.ic.gold{background:linear-gradient(135deg,#fef5da,#fae5a5);color:#876105}
+.choice h3{margin:0 0 3px;font-size:16px;font-weight:700;color:var(--navy)}
+.choice p{margin:0;color:var(--muted);font-size:13px;line-height:1.42}
+.choice .arr{margin-left:auto;color:#9aa8c2;transition:transform .25s var(--ease),color .25s}
+.choice:hover .arr{transform:translateX(4px);color:var(--navy-2)}
+
+/* FORM FIELDS */
+.field label.lbl{display:block;font-weight:600;font-size:13.5px;margin:13px 0 6px;color:#1e2d4d}
+.req{color:var(--bad);margin-left:2px}
+.opt-tag{font-size:11.5px;font-weight:500;color:var(--muted);margin-left:4px}
+input,select,textarea{
+  width:100%;padding:12.5px 14px;border:1.5px solid var(--line);border-radius:12px;
+  font:inherit;background:#f9fbff;color:var(--text);outline:none;
+  transition:border-color .2s,box-shadow .2s,background-color .2s;
+}
 select{-webkit-appearance:auto;appearance:auto}
-input:focus,select:focus,textarea:focus{border-color:var(--navy-2);background-color:#fff;box-shadow:0 0 0 3px rgba(22,64,138,.12)}
-textarea{min-height:130px;resize:vertical}
-.hint{font-size:12px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between;gap:8px}
-.err{font-size:12px;color:var(--bad);margin-top:4px;display:none}
-.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--bad)}
-.field.invalid .err{display:block}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{flex:1;min-width:90px;margin:0;cursor:pointer}
+input:hover,select:hover,textarea:hover{border-color:#c4d0e6}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--navy-3);background-color:#fff;
+  box-shadow:0 0 0 4px rgba(29,82,184,.12);
+}
+textarea{min-height:132px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin-top:5px;display:flex;justify-content:space-between;gap:8px}
+.err{font-size:12px;color:var(--bad);margin-top:5px;display:none;font-weight:500}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--bad);background:#fffafa}
+.field.invalid .err{display:block;animation:shake .28s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{margin:0;cursor:pointer;position:relative}
 .chip input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
-.chip span{display:block;text-align:center;padding:11px 8px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;background:#fbfcfe;transition:.15s}
-.chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip span{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12.5px 10px;border:1.5px solid var(--line);border-radius:12px;
+  font-weight:700;background:#f9fbff;color:#2b3b5c;
+  transition:all .22s var(--ease);
+}
+.chip span:hover{border-color:#b9c8e4;background:#fff}
+.chip input:checked+span{
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));
+  border-color:var(--navy);color:#fff;
+  box-shadow:0 6px 16px rgba(18,56,122,.22);transform:translateY(-1px);
+}
 .field.invalid .chip span{border-color:var(--bad)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-@media(max-width:440px){.row2{grid-template-columns:1fr}}
-.secret{border:2px dashed #b9c4da;border-radius:14px;padding:14px;background:#f7f9fd;margin-top:18px}
-.secret h4{margin:0 0 4px;display:flex;gap:6px;align-items:center;font-size:15px}
-.secret p{margin:0;font-size:12.5px;color:var(--muted)}
-.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;cursor:pointer}
-.consent input{width:22px;height:22px;flex-shrink:0;margin:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--navy)}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:460px){.row2{grid-template-columns:1fr}}
+
+/* OPTIONAL VAULT BLOCK */
+.secret{
+  border:1.5px solid #cfd9ec;border-radius:16px;padding:16px;
+  background:linear-gradient(180deg,#f6f9ff 0%,#eef3fc 100%);margin-top:20px;
+}
+.secret-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.secret h4{margin:0 0 5px;display:flex;gap:8px;align-items:center;font-size:15px;color:var(--navy)}
+.secret .pill-opt{
+  font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;
+  background:#e1e9f8;color:var(--navy-2);white-space:nowrap;
+}
+.secret p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.48}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:12.8px;cursor:pointer;color:#283655}
+.consent input{width:20px;height:20px;flex-shrink:0;margin:2px 0 0;-webkit-appearance:auto;appearance:auto;accent-color:var(--navy-2)}
 .field.invalid .consent{color:var(--bad)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:18px;transition:.15s;text-decoration:none}
-.btn:active{transform:scale(.99)}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.btn.gold{background:var(--gold);color:var(--navy)}
-.btn.ghost{background:#e7ecf6;color:var(--navy)}
-.btn.sm{width:auto;padding:9px 14px;margin:0;font-size:13.5px}
-.notice{padding:12px 14px;border-radius:12px;font-size:13px;margin-bottom:12px}
-.notice.info{background:#e8f0ff;color:#1d3f8a}
-.notice.warn{background:#fff6dd;color:#6d4c00}
-.notice.bad{background:#fdeaea;color:#8b1f1f}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;padding:14px 18px;border:0;border-radius:13px;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+  color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:18px;
+  box-shadow:0 8px 20px rgba(9,30,66,.2);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),filter .2s;
+  text-decoration:none;
+}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 12px 26px rgba(9,30,66,.26)}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn.gold{background:linear-gradient(135deg,#dfb135,var(--gold));color:var(--navy);box-shadow:0 8px 20px var(--gold-glow)}
+.btn.ghost{background:#e8eef9;color:var(--navy);box-shadow:none}
+.btn.ghost:hover{background:#dce5f6}
+.btn.sm{width:auto;padding:9px 15px;margin:0;font-size:13.5px}
+
+[hidden]{display:none!important}
+.notice{padding:13px 15px;border-radius:13px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.notice.info{background:#e8f0ff;color:#163879;border:1px solid #cdddf9}
+.notice.warn{background:#fff8e5;color:#6e4d00;border:1px solid #f4df9e}
+.notice.bad{background:#fdecec;color:#8c1d1d;border:1px solid #f5c6c6}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-/* success */
+
+/* SUCCESS */
 .success{text-align:center}
-.success .big{font-size:46px;margin:6px 0}
-.codebox{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:16px;padding:18px;margin:16px 0;display:grid;grid-template-columns:1fr auto;gap:10px;text-align:left}
-.codebox small{display:block;opacity:.75;font-size:12px}
-.codebox b{font-size:22px;letter-spacing:1px;font-family:ui-monospace,Menlo,Consolas,monospace}
-.codebox .pin b{color:var(--gold)}
-/* my tickets */
-.tk{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:14px;margin-bottom:10px;cursor:pointer;border:2px solid transparent;position:relative}
-.tk:hover{border-color:var(--gold-2)}
+.check-ring{
+  width:64px;height:64px;border-radius:50%;margin:4px auto 12px;
+  background:linear-gradient(135deg,#e2f8ee,#c4f0dc);color:var(--ok);
+  display:grid;place-items:center;animation:pop .45s var(--ease) both;
+}
+.check-ring svg{width:32px;height:32px;stroke-width:2.5}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.codebox{
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;
+  border-radius:16px;padding:18px 20px;margin:16px 0;
+  display:grid;grid-template-columns:1fr auto;gap:12px;text-align:left;
+  box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.12);
+}
+.codebox small{display:block;opacity:.75;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px}
+.codebox b{font-size:21px;letter-spacing:1px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.codebox .pin b{color:#f5cf60}
+
+/* MY TICKETS */
+.tk{
+  background:#fff;border-radius:16px;box-shadow:var(--shadow-sm);
+  padding:15px 16px;margin-bottom:11px;cursor:pointer;
+  border:1.5px solid var(--line);position:relative;
+  transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s;
+}
+.tk:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#b9caec}
 .tk-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tk-top b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px}
-.tk-sub{margin:6px 0;font-weight:600;padding-right:26px}
+.tk-top b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--navy)}
+.tk-sub{margin:6px 0;font-weight:700;padding-right:28px;color:var(--text)}
 .tk-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
-.tk .rm{position:absolute;right:10px;bottom:10px;border:0;background:none;color:#a7b1c6;font-size:18px;cursor:pointer;padding:4px}
-.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
-.st-new{background:#e6eeff;color:#1d3f8a}
-.st-rev{background:#fff1d2;color:#8a5a00}
-.st-ok{background:#ddf5e8;color:#11744a}
-.st-del{background:#f0f0f0;color:#777}
+.tk .rm{
+  position:absolute;right:10px;bottom:10px;border:0;background:none;
+  color:#98a5be;cursor:pointer;padding:5px;border-radius:8px;transition:color .2s,background .2s;
+}
+.tk .rm:hover{color:var(--bad);background:#fdecec}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.8px;font-weight:700;white-space:nowrap}
+.st-new{background:#e7effe;color:#173e8a}
+.st-rev{background:#fff2d6;color:#8a5900}
+.st-ok{background:#def7eb;color:#0d7548}
+.st-del{background:#eff2f7;color:#6c778f}
 .unread{background:var(--bad);color:#fff;border-radius:999px;padding:2px 8px;font-weight:700;font-size:11.5px}
-.empty{text-align:center;color:var(--muted);padding:26px 10px}
-.empty .e{font-size:40px}
-/* bottom nav */
-.bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
-.bnav .in{display:flex;width:100%;max-width:640px}
-.bnav button{flex:1;border:0;background:none;padding:9px 4px 10px;font:inherit;font-size:11.5px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
-.bnav button i{font-style:normal;font-size:20px;filter:grayscale(1);opacity:.7}
-.bnav button.active{color:var(--navy);font-weight:700}
-.bnav button.active i{filter:none;opacity:1}
-.bnav .dot{position:absolute;top:6px;left:calc(50% + 8px);background:var(--bad);color:#fff;border-radius:999px;font-size:10px;padding:1px 5px;font-weight:700}
-/* chat */
-#v-chat{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;height:100vh;height:100dvh;max-width:640px;margin:0 auto;animation:none}
-#v-chat.active{display:flex}
-.chat-head{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:12px 12px 12px 6px;display:flex;align-items:center;gap:8px;padding-top:calc(12px + env(safe-area-inset-top))}
-.chat-head .back{border:0;background:none;color:#fff;font-size:26px;padding:2px 10px;cursor:pointer;line-height:1}
+.empty{text-align:center;color:var(--muted);padding:30px 14px}
+.empty .e-ic{
+  width:52px;height:52px;border-radius:16px;background:#eef3fc;color:var(--navy-2);
+  display:grid;place-items:center;margin:0 auto 10px;
+}
+
+/* BOTTOM NAV */
+.bnav{
+  position:fixed;left:0;right:0;bottom:0;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);display:flex;justify-content:center;
+  padding-bottom:env(safe-area-inset-bottom);z-index:20;
+  box-shadow:0 -6px 24px rgba(9,30,66,.06);
+}
+.bnav .in{display:flex;width:100%;max-width:660px;padding:4px 6px}
+.bnav button{
+  flex:1;border:0;background:none;padding:8px 4px 9px;font:inherit;font-size:11.5px;
+  font-weight:600;color:var(--muted);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;
+  border-radius:12px;transition:color .22s,background .22s;
+}
+.bnav button svg{width:21px;height:21px;transition:transform .24s var(--ease)}
+.bnav button.active{color:var(--navy-2)}
+.bnav button.active svg{transform:translateY(-1px);stroke-width:2.2}
+.bnav button.active::before{
+  content:"";position:absolute;top:0;width:24px;height:3px;border-radius:999px;background:var(--gold);
+}
+.bnav .dot{
+  position:absolute;top:4px;left:calc(50% + 7px);background:var(--bad);color:#fff;
+  border-radius:999px;font-size:10px;padding:1px 5px;font-weight:800;
+}
+
+/* CHAT */
+#v-chat{
+  position:fixed;inset:0;z-index:30;background:var(--bg);display:none;
+  flex-direction:column;height:100vh;height:100dvh;max-width:660px;margin:0 auto;
+}
+#v-chat.active{display:flex;animation:viewIn .28s var(--ease) both}
+.chat-head{
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;
+  padding:12px 14px 12px 6px;display:flex;align-items:center;gap:8px;
+  padding-top:calc(12px + env(safe-area-inset-top));box-shadow:var(--shadow);
+}
+.chat-head .back{border:0;background:none;color:#fff;padding:6px 10px;cursor:pointer;display:grid;place-items:center;border-radius:10px}
 .chat-head .t{flex:1;min-width:0}
-.chat-head .t b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
-.chat-head .t small{opacity:.8;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat-info{background:#fff;padding:10px 14px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.chat-head .t b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px}
+.chat-head .t small{opacity:.82;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-info{background:#fff;padding:10px 15px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap}
 .chat-info b{color:var(--text)}
-.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch;background:#e9eef6}
-.bub{max-width:82%;padding:9px 12px 6px;border-radius:16px;font-size:14.5px;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.bub .meta{font-size:10.5px;opacity:.65;text-align:right;margin-top:3px}
-.bub .who{font-size:11.5px;font-weight:700;margin-bottom:2px;color:var(--navy-2)}
-.bub.me{align-self:flex-end;background:#d9e6ff;border-bottom-right-radius:5px}
+.msgs{flex:1;overflow-y:auto;padding:16px 13px;display:flex;flex-direction:column;gap:9px;-webkit-overflow-scrolling:touch;background:#eaeff8}
+.bub{
+  max-width:82%;padding:10px 13px 7px;border-radius:16px;font-size:14.5px;
+  white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;
+  box-shadow:0 2px 6px rgba(9,30,66,.06);animation:viewIn .22s var(--ease) both;
+}
+.bub .meta{font-size:10.5px;opacity:.65;text-align:right;margin-top:4px}
+.bub .who{font-size:11.5px;font-weight:700;margin-bottom:3px;color:var(--navy-2)}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,var(--navy-2),var(--navy-3));color:#fff;border-bottom-right-radius:5px}
+.bub.me .meta{color:rgba(255,255,255,.78)}
 .bub.them{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}
-.bub.orig{align-self:flex-end;background:#fff8e1;border:1px solid #f0dca0;border-bottom-right-radius:5px}
-.bub.orig .who{color:#8a6400}
-.sysmsg{align-self:center;font-size:12px;color:var(--muted);background:rgba(255,255,255,.7);padding:5px 12px;border-radius:999px;text-align:center}
-.chat-bar{background:#fff;border-top:1px solid var(--line);padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end}
+.bub.orig{align-self:flex-end;background:#fff9e6;border:1px solid #eed99b;color:var(--text);border-bottom-right-radius:5px}
+.bub.orig .who{color:#8a6200}
+.sysmsg{align-self:center;font-size:12px;color:var(--muted);background:rgba(255,255,255,.82);padding:5px 13px;border-radius:999px;text-align:center}
+.chat-bar{
+  background:#fff;border-top:1px solid var(--line);padding:9px 11px;
+  padding-bottom:calc(9px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end;
+}
 .chat-bar textarea{min-height:44px;max-height:130px;resize:none;border-radius:22px;padding:11px 15px}
-.chat-bar button{width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:19px;cursor:pointer;flex-shrink:0}
+.chat-bar button{
+  width:46px;height:46px;border-radius:50%;border:0;
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;
+  cursor:pointer;flex-shrink:0;display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(9,30,66,.22);transition:transform .2s var(--ease);
+}
+.chat-bar button:active{transform:scale(.93)}
 .chat-bar button:disabled{opacity:.5}
-/* toast */
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#18213a;color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:92vw;text-align:center}
+
+/* TOAST */
+#toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(20px);background:#10203d;color:#fff;
+  padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.28s var(--ease);z-index:100;max-width:92vw;text-align:center;
+  box-shadow:var(--shadow-lg);
+}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#toast.bad{background:#a52a2a}#toast.ok{background:#11744a}#toast.warn{background:#8a5a00}
-.spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+#toast.bad{background:#b42b2b}#toast.ok{background:#0d7548}#toast.warn{background:#8a5900}
+.spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.38);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
-footer{text-align:center;font-size:11.5px;color:var(--muted);padding:6px 16px 20px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="top">
     <div class="brand">
-      <div class="logo">TGT</div>
-      <div>
-        <h1>BDU Hüquq Fakültəsi</h1>
-        <p>Tələbə Gənclər Təşkilatı · Təklif və Şikayətlər</p>
+      <div class="logo" id="brandLogo" aria-label="Loqo">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7Zm12 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>
+      </div>
+      <div class="brand-txt">
+        <h1 id="brandTitle">BDU Hüquq Fakültəsi</h1>
+        <p id="brandSub">Tələbə Gənclər Təşkilatı · Təklif və Şikayətlər</p>
       </div>
     </div>
   </header>
 
   <main>
-    <div id="cfgWarn" class="notice bad" hidden>⚠️ Firebase konfiqurasiyası daxil edilməyib. <code>index.html</code> faylında <code>firebaseConfig</code> obyektini doldurun.</div>
+    <div id="cfgWarn" class="notice bad" hidden>Firebase konfiqurasiyası daxil edilməyib. <code>index.html</code> faylında <code>firebaseConfig</code> obyektini doldurun.</div>
 
     <!-- ANA SƏHİFƏ -->
     <section class="view" id="v-home">
-      <div class="card">
-        <h2>Səsiniz bizim üçün önəmlidir 👋</h2>
-        <p class="sub" style="margin:0">Tədris, imtahan, infrastruktur, tələbə hüquqları və tədbirlərlə bağlı təklif, şikayət və sorğularınızı göndərin. Müraciətdən sonra TGT ilə birbaşa yazışa bilərsiniz.</p>
+      <div class="card hero-card">
+        <h2>Rəsmi Müraciət Portalı</h2>
+        <p class="sub" style="margin:0">Tədris prosesi, imtahanlar, infrastruktur, tələbə hüquqları və tədbirlərlə bağlı təklif və ya şikayətlərinizi birbaşa TGT-yə ünvanlayın və cavabı real vaxtda izləyin.</p>
       </div>
+
       <a class="choice" href="#public" data-go="public">
-        <div class="ic blue">👤</div>
-        <div><h3>Anonim olmayan müraciət</h3><p>Ad, soyad, qrup, telefon və e-poçt göstərilir. TGT sizinlə birbaşa əlaqə saxlaya bilər.</p></div>
-        <div class="arr">›</div>
+        <div class="ic blue">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+        </div>
+        <div>
+          <h3>Anonim olmayan müraciət</h3>
+          <p>Ad, soyad, qrup, əlaqə nömrəsi və e-poçt qeyd olunur. Birbaşa geri dönüş üçün uyğundur.</p>
+        </div>
+        <div class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
       </a>
+
       <a class="choice" href="#anon" data-go="anon">
-        <div class="ic dark">🔒</div>
-        <div><h3>Anonim müraciət</h3><p>Kimliyiniz TGT operatorlarına göstərilmir. Məlumatlarınız məxfi bölmədə saxlanılır və yalnız ciddi hallarda açıla bilər.</p></div>
-        <div class="arr">›</div>
+        <div class="ic dark">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <div>
+          <h3>Anonim müraciət</h3>
+          <p>Kimliyiniz gizli saxlanılır. Əlaqə məlumatı qeyd etmək könüllüdür və operatorlara göstərilmir.</p>
+        </div>
+        <div class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
       </a>
+
       <a class="choice" href="#mine" data-go="mine">
-        <div class="ic gold">💬</div>
-        <div><h3>Müraciətlərim və çat</h3><p>Müraciətinizin statusunu izləyin və TGT ilə yazışın.</p></div>
-        <div class="arr">›</div>
+        <div class="ic gold">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <h3>Müraciətlərim və canlı çat</h3>
+          <p>Göndərdiyiniz müraciətlərin statusunu izləyin və TGT ilə yazışın.</p>
+        </div>
+        <div class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
       </a>
     </section>
 
-    <!-- AÇIQ MÜRACİƏT -->
+    <!-- ANONİM OLMAYAN MÜRACİƏT -->
     <section class="view" id="v-public">
       <form class="card" id="formPublic" novalidate autocomplete="on">
-        <h2>👤 Anonim olmayan müraciət</h2>
-        <p class="sub">Bütün <span class="req">*</span> ilə işarələnmiş sahələr məcburidir.</p>
+        <h2>Anonim olmayan müraciət</h2>
+        <p class="sub">Ulduz (<span class="req">*</span>) işarəli bütün sahələrin doldurulması məcburidir.</p>
         <h3 class="sec">Şəxsi məlumatlar</h3>
         <div id="pubPerson"></div>
-        <h3 class="sec">Müraciət</h3>
+        <h3 class="sec">Müraciət məlumatları</h3>
         <div id="pubCommon"></div>
         <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" type="submit">Müraciəti göndər</button>
+        <button class="btn" type="submit">
+          <span>Müraciəti təqdim et</span>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
       </form>
     </section>
 
     <!-- ANONİM MÜRACİƏT -->
     <section class="view" id="v-anon">
       <form class="card" id="formAnon" novalidate autocomplete="off">
-        <h2>🔒 Anonim müraciət</h2>
-        <p class="sub">Müraciətiniz TGT-yə <b>“Anonim istifadəçi”</b> kimi göstəriləcək.</p>
-        <h3 class="sec">Müraciət</h3>
+        <h2>Anonim müraciət</h2>
+        <p class="sub">Müraciətiniz TGT panelində yalnız <b>“Anonim istifadəçi”</b> olaraq görünəcək.</p>
+        <h3 class="sec">Müraciət məlumatları</h3>
         <div id="anCommon"></div>
+
         <div class="secret">
-          <h4>🛡️ Məxfi şəxsiyyət bloku</h4>
-          <p>Bu məlumatlar müraciətdən <b>ayrı, qorunan bölmədə</b> saxlanılır və TGT operatorlarına <b>göstərilmir</b>. Yalnız təhlükəsizlik təhdidi, zorakılıq və ya ağır hüquq pozuntusu kimi ciddi hallarda problemi həll etmək üçün TGT Sədri tərəfindən, səbəbi qeydə alınmaqla açıla bilər.</p>
+          <div class="secret-head">
+            <h4>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Məxfi əlaqə bloku</span>
+            </h4>
+            <span class="pill-opt">İstəyə bağlı</span>
+          </div>
+          <p>Bu hissəni <b>tamamilə boş buraxa bilərsiniz</b>. Doldurduğunuz halda məlumatlar ayrıca qorunan bazada saxlanılır, TGT operatorlarına göstərilmir və yalnız ciddi/fövqəladə hallarda problemin həlli üçün rəhbərlik tərəfindən açıla bilər.</p>
           <div id="anPerson"></div>
-          <div class="field" data-f="consent">
-            <label class="consent"><input type="checkbox" id="a_consent"><span>Şəxsi məlumatlarımın məxfi saxlanılmasına və yalnız fövqəladə hallarda açıla bilməsinə razıyam (AR “Fərdi məlumatlar haqqında” Qanunu). <span class="req">*</span></span></label>
-            <div class="err">Davam etmək üçün razılığınızı təsdiqləyin.</div>
+          <div class="field" data-f="consent" id="anConsentWrap" hidden>
+            <label class="consent">
+              <input type="checkbox" id="a_consent">
+              <span>Qeyd etdiyim məlumatların məxfi saxlanılmasına və yalnız fövqəladə hallarda açıla bilməsinə razıyam (AR “Fərdi məlumatlar haqqında” Qanunu). <span class="req">*</span></span>
+            </label>
+            <div class="err">Məxfi əlaqə məlumatı daxil etdiyiniz üçün razılığı təsdiqləyin (və ya sahələri təmizləyin).</div>
           </div>
         </div>
+
         <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" type="submit">Anonim müraciəti göndər</button>
+        <button class="btn" type="submit">
+          <span>Anonim müraciəti təqdim et</span>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
       </form>
     </section>
 
     <!-- UĞURLU GÖNDƏRİŞ -->
     <section class="view" id="v-success">
       <div class="card success">
-        <div class="big">✅</div>
-        <h2>Müraciətiniz qəbul edildi</h2>
+        <div class="check-ring">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h2>Müraciətiniz qeydə alındı</h2>
         <p class="sub" id="sMode"></p>
         <div class="codebox">
           <div><small>İzləmə kodu</small><b id="sCode">—</b></div>
           <div class="pin"><small>Çat PIN</small><b id="sPin">—</b></div>
         </div>
-        <div class="notice warn" style="text-align:left">📌 Bu kodu və PIN-i <b>yadda saxlayın</b> və ya ekran şəklini çəkin. Bu telefonda avtomatik yadda qalır, başqa cihazdan isə yalnız bu kod + PIN ilə daxil ola bilərsiniz.</div>
-        <button class="btn ghost" id="sCopy" type="button">📋 Kodu kopyala</button>
-        <button class="btn" id="sChat" type="button">💬 Çata keç</button>
+        <div class="notice warn" style="text-align:left">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div>Bu kodu və PIN-i <b>yadda saxlayın</b>. Cari cihazda avtomatik saxlanılır; başqa cihazdan daxil olmaq üçün hər ikisi tələb olunur.</div>
+        </div>
+        <button class="btn ghost" id="sCopy" type="button">Kodu və PIN-i kopyala</button>
+        <button class="btn" id="sChat" type="button">Canlı çata keç</button>
       </div>
     </section>
 
     <!-- MÜRACİƏTLƏRİM -->
     <section class="view" id="v-mine">
-      <div class="card">
-        <h2>💬 Müraciətlərim</h2>
-        <p class="sub" style="margin:0">Bu telefondan göndərilmiş müraciətlər. Açmaq üçün toxunun.</p>
+      <div class="card hero-card">
+        <h2>Müraciətlərim</h2>
+        <p class="sub" style="margin:0">Bu cihazdan göndərilmiş müraciətlər. Yazışmanı açmaq üçün üzərinə toxunun.</p>
       </div>
       <div id="mineList"></div>
       <form class="card" id="formRecover" novalidate>
-        <h3 class="sec">🔑 Kod və PIN ilə daxil ol</h3>
-        <p class="sub">Başqa cihazdan göndərdiyiniz müraciətə qoşulmaq üçün.</p>
+        <h3 class="sec" style="margin-top:0">Kod və PIN ilə bərpa</h3>
+        <p class="sub">Başqa cihazdan göndərdiyiniz müraciətə qoşulmaq üçün daxil edin.</p>
         <div class="row2">
           <div class="field"><label class="lbl" for="rCode">İzləmə kodu</label><input id="rCode" placeholder="TGT-2026-XXXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
           <div class="field"><label class="lbl" for="rPin">PIN (4 rəqəm)</label><input id="rPin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></div>
         </div>
-        <button class="btn gold" type="submit">Daxil ol</button>
+        <button class="btn gold" type="submit">Müraciəti aç</button>
       </form>
     </section>
 
     <!-- ÇAT -->
     <section class="view" id="v-chat">
       <div class="chat-head">
-        <button class="back" data-go="mine" aria-label="Geri">‹</button>
+        <button class="back" data-go="mine" aria-label="Geri">
+          <svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
         <div class="t"><b id="cCode">—</b><small id="cSubject"></small></div>
         <span class="badge st-new" id="cStatus">…</span>
       </div>
       <div class="chat-info" id="cInfo"></div>
       <div class="msgs" id="cMsgs"></div>
       <form class="chat-bar" id="chatForm">
-        <textarea id="cInput" rows="1" maxlength="2000" placeholder="Mesaj yazın…"></textarea>
-        <button type="submit" id="cSend" aria-label="Göndər">➤</button>
+        <textarea id="cInput" rows="1" maxlength="2000" placeholder="Mesajınızı yazın…"></textarea>
+        <button type="submit" id="cSend" aria-label="Göndər">
+          <svg class="ico" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
       </form>
     </section>
   </main>
@@ -263,10 +503,23 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);padding:6px 16px 20
 </div>
 
 <nav class="bnav"><div class="in">
-  <button data-go="home"><i>🏠</i>Ana səhifə</button>
-  <button data-go="public"><i>👤</i>Açıq</button>
-  <button data-go="anon"><i>🔒</i>Anonim</button>
-  <button data-go="mine"><i>💬</i>Çat<span class="dot" id="navDot" hidden></span></button>
+  <button data-go="home">
+    <svg class="ico" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg>
+    <span>Əsas</span>
+  </button>
+  <button data-go="public">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+    <span>Açıq</span>
+  </button>
+  <button data-go="anon">
+    <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <span>Anonim</span>
+  </button>
+  <button data-go="mine">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Müraciətlərim</span>
+    <span class="dot" id="navDot" hidden></span>
+  </button>
 </div></nav>
 <div id="toast"></div>
 
@@ -278,8 +531,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* =========================================================
-   🔧 FIREBASE KONFİQURASİYASI — öz layihənizin məlumatlarını yazın
-   (admin.html faylında da eyni məlumatlar olmalıdır)
+   FIREBASE KONFİQURASİYASI (admin.html ilə eyni olmalıdır)
    ========================================================= */
 const firebaseConfig = {
   apiKey: "AIzaSyDdwrt0qORP9Wap3NNP7fc0q_cZoYMGT9Q",
@@ -294,15 +546,46 @@ const firebaseConfig = {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const TYPES = { teklif: "Təklif", sikayet: "Şikayət", sorgu: "Sorğu" };
+const TYPES = { teklif: "Təklif", sikayet: "Şikayət" };
 const CATS = { tedris: "Tədris", imtahan: "İmtahan", infrastruktur: "İnfrastruktur", huquqlar: "Tələbə hüquqları", tedbirler: "Tədbirlər", diger: "Digər" };
 const STATUS = { new: ["Qəbul edildi", "st-new"], in_review: ["Baxılır", "st-rev"], resolved: ["Həll edildi", "st-ok"] };
 const LS_KEY = "tgt_tickets_v1";
+const BRAND_CACHE = "tgt_branding_v1";
+const DEFAULT_SCALE_SVG = `<svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7Zm12 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>`;
 
 const configured = !String(firebaseConfig.apiKey).startsWith("YOUR_");
 let db = null;
 if (configured) db = getFirestore(initializeApp(firebaseConfig));
 else $("#cfgWarn").hidden = false;
+
+/* ---------- dinamik loqo və başlıq ---------- */
+function applyBranding(b) {
+  if (!b) return;
+  const logoEl = $("#brandLogo");
+  if (b.logoDataUrl && String(b.logoDataUrl).startsWith("data:image/")) {
+    logoEl.classList.add("has-img");
+    logoEl.innerHTML = `<img alt="TGT Loqo">`;
+    logoEl.querySelector("img").src = b.logoDataUrl;
+  } else {
+    logoEl.classList.remove("has-img");
+    logoEl.innerHTML = DEFAULT_SCALE_SVG;
+  }
+  if (b.orgTitle) $("#brandTitle").textContent = b.orgTitle;
+  if (b.orgSubtitle) $("#brandSub").textContent = b.orgSubtitle;
+}
+try { applyBranding(JSON.parse(localStorage.getItem(BRAND_CACHE))); } catch {}
+if (db) {
+  onSnapshot(doc(db, "settings", "branding"), snap => {
+    if (snap.exists()) {
+      const data = snap.data();
+      applyBranding(data);
+      try { localStorage.setItem(BRAND_CACHE, JSON.stringify(data)); } catch {}
+    } else {
+      applyBranding({ logoDataUrl: "", orgTitle: "BDU Hüquq Fakültəsi", orgSubtitle: "Tələbə Gənclər Təşkilatı · Təklif və Şikayətlər" });
+      localStorage.removeItem(BRAND_CACHE);
+    }
+  }, () => {});
+}
 
 let toastT;
 function toast(msg, kind = "") {
@@ -315,7 +598,6 @@ function fmtDate(v) {
   const p = n => String(n).padStart(2, "0");
   return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
-function fmtPhone(p) { const m = /^\+994(\d{2})(\d{3})(\d{2})(\d{2})$/.exec(p || ""); return m ? `+994 ${m[1]} ${m[2]} ${m[3]} ${m[4]}` : p; }
 function normPhone(s) {
   let d = String(s).replace(/[^\d+]/g, "");
   if (d.startsWith("00994")) d = "+" + d.slice(2);
@@ -330,7 +612,6 @@ function rand(alphabet, n) {
 }
 const genCode = () => `TGT-${new Date().getFullYear()}-${rand("ABCDEFGHJKLMNPQRSTUVWXYZ23456789", 5)}`;
 const genPin = () => rand("0123456789", 4);
-/* Müraciətin gizli ID-si = SHA-256(kod + PIN). ID-ni bilmədən müraciəti oxumaq mümkün deyil. */
 async function ticketIdFrom(code, pin) {
   const data = new TextEncoder().encode(`TGT|${code.trim().toUpperCase()}|${pin.trim()}`);
   const buf = await crypto.subtle.digest("SHA-256", data);
@@ -341,43 +622,54 @@ const saveLocal = list => localStorage.setItem(LS_KEY, JSON.stringify(list));
 function addLocal(t) { const l = loadLocal().filter(x => x.id !== t.id); l.unshift(t); saveLocal(l); watchDots(); }
 
 /* ---------- formların qurulması ---------- */
-function personFields(p) {
+function personFields(p, required = true) {
+  const mark = required ? `<span class="req">*</span>` : `<span class="opt-tag">(könüllü)</span>`;
   return `
-  <div class="field" data-f="fullName"><label class="lbl" for="${p}_fullName">Ad və soyad <span class="req">*</span></label>
-    <input id="${p}_fullName" maxlength="100" autocomplete="name" placeholder="Məs.: Əli Məmmədov"><div class="err">Ad və soyadı tam yazın (ən azı iki söz).</div></div>
+  <div class="field" data-f="fullName"><label class="lbl" for="${p}_fullName">Ad və soyad ${mark}</label>
+    <input id="${p}_fullName" maxlength="100" autocomplete="${required ? "name" : "off"}" placeholder="Məs.: Əli Məmmədov"><div class="err">Ad və soyadı tam yazın (ən azı iki söz).</div></div>
   <div class="row2">
-    <div class="field" data-f="groupNumber"><label class="lbl" for="${p}_groupNumber">Qrup nömrəsi <span class="req">*</span></label>
-      <input id="${p}_groupNumber" maxlength="20" placeholder="Məs.: 1223a"><div class="err">Qrup nömrəsini yazın (2–20 simvol).</div></div>
-    <div class="field" data-f="phone"><label class="lbl" for="${p}_phone">Telefon nömrəsi <span class="req">*</span></label>
-      <input id="${p}_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+994 50 123 45 67"><div class="err">Düzgün nömrə yazın: +994 XX XXX XX XX</div></div>
+    <div class="field" data-f="groupNumber"><label class="lbl" for="${p}_groupNumber">Qrup nömrəsi ${mark}</label>
+      <input id="${p}_groupNumber" maxlength="20" placeholder="Məs.: 1223a"><div class="err">Qrup nömrəsini düzgün yazın (2–20 simvol).</div></div>
+    <div class="field" data-f="phone"><label class="lbl" for="${p}_phone">Telefon nömrəsi ${mark}</label>
+      <input id="${p}_phone" type="tel" inputmode="tel" autocomplete="${required ? "tel" : "off"}" placeholder="+994 50 123 45 67"><div class="err">Düzgün nömrə yazın: +994 XX XXX XX XX</div></div>
   </div>
-  <div class="field" data-f="email"><label class="lbl" for="${p}_email">E-poçt ünvanı <span class="req">*</span></label>
-    <input id="${p}_email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="ad@mail.com"><div class="err">Düzgün e-poçt ünvanı yazın.</div></div>`;
+  <div class="field" data-f="email"><label class="lbl" for="${p}_email">E-poçt ünvanı ${mark}</label>
+    <input id="${p}_email" type="email" inputmode="email" autocomplete="${required ? "email" : "off"}" maxlength="120" placeholder="ad@bdu.edu.az"><div class="err">Düzgün e-poçt ünvanı yazın.</div></div>`;
 }
 function commonFields(p) {
   return `
   <div class="field" data-f="type"><label class="lbl">Müraciət növü <span class="req">*</span></label>
     <div class="chips">${Object.entries(TYPES).map(([k, v]) => `<label class="chip"><input type="radio" name="${p}_type" value="${k}"><span>${v}</span></label>`).join("")}</div>
-    <div class="err">Müraciət növünü seçin.</div></div>
+    <div class="err">Müraciət növünü seçin (Təklif və ya Şikayət).</div></div>
   <div class="field" data-f="category"><label class="lbl" for="${p}_category">Kateqoriya <span class="req">*</span></label>
-    <select id="${p}_category"><option value="">— Seçin —</option>${Object.entries(CATS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+    <select id="${p}_category"><option value="">— Kateqoriya seçin —</option>${Object.entries(CATS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
     <div class="err">Kateqoriya seçin.</div></div>
   <div class="field" data-f="subject"><label class="lbl" for="${p}_subject">Mövzu <span class="req">*</span></label>
-    <input id="${p}_subject" maxlength="150" placeholder="Qısa başlıq">
+    <input id="${p}_subject" maxlength="150" placeholder="Müraciətin qısa başlığı">
     <div class="hint"><span>5–150 simvol</span><span data-cnt="${p}_subject">0/150</span></div><div class="err">Mövzu 5–150 simvol olmalıdır.</div></div>
-  <div class="field" data-f="body"><label class="lbl" for="${p}_body">Ətraflı izah <span class="req">*</span></label>
-    <textarea id="${p}_body" maxlength="4000" placeholder="Problemi və ya təklifinizi ətraflı yazın: nə vaxt, harada, kimlə bağlı…"></textarea>
-    <div class="hint"><span>15–4000 simvol</span><span data-cnt="${p}_body">0/4000</span></div><div class="err">Ətraflı izah 15–4000 simvol olmalıdır.</div></div>`;
+  <div class="field" data-f="body"><label class="lbl" for="${p}_body">Ətraflı məzmun <span class="req">*</span></label>
+    <textarea id="${p}_body" maxlength="4000" placeholder="Məsələni aydın və ətraflı şəkildə qeyd edin…"></textarea>
+    <div class="hint"><span>15–4000 simvol</span><span data-cnt="${p}_body">0/4000</span></div><div class="err">Ətraflı məzmun 15–4000 simvol olmalıdır.</div></div>`;
 }
-$("#pubPerson").innerHTML = personFields("p");
+$("#pubPerson").innerHTML = personFields("p", true);
 $("#pubCommon").innerHTML = commonFields("p");
 $("#anCommon").innerHTML = commonFields("a");
-$("#anPerson").innerHTML = personFields("a");
+$("#anPerson").innerHTML = personFields("a", false);
+
+function syncAnonConsentVisibility() {
+  const anyFilled = ["fullName", "groupNumber", "phone", "email"].some(k => ($(`#a_${k}`)?.value || "").trim().length > 0);
+  $("#anConsentWrap").hidden = !anyFilled;
+  if (!anyFilled) {
+    $("#a_consent").checked = false;
+    $("#anConsentWrap").classList.remove("invalid");
+  }
+}
 
 document.addEventListener("input", e => {
   const c = $(`[data-cnt="${e.target.id}"]`);
   if (c) c.textContent = `${e.target.value.length}/${e.target.maxLength}`;
   e.target.closest(".field")?.classList.remove("invalid");
+  if (e.target.id?.startsWith("a_")) syncAnonConsentVisibility();
 });
 document.addEventListener("change", e => e.target.closest(".field")?.classList.remove("invalid"));
 
@@ -393,49 +685,71 @@ function validate(p, mode) {
   if (!CATS[out.category]) bad.add("category");
   if (out.subject.length < 5 || out.subject.length > 150) bad.add("subject");
   if (out.body.length < 15 || out.body.length > 4000) bad.add("body");
-  const person = {
-    fullName: val("fullName").replace(/\s+/g, " "),
-    groupNumber: val("groupNumber"),
-    phone: normPhone(val("phone")),
-    email: val("email").toLowerCase()
-  };
-  if (person.fullName.length < 3 || person.fullName.length > 100 || person.fullName.split(" ").length < 2) bad.add("fullName");
-  if (person.groupNumber.length < 2 || person.groupNumber.length > 20) bad.add("groupNumber");
-  if (!person.phone) bad.add("phone");
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(person.email) || person.email.length > 120) bad.add("email");
-  if (mode === "anonymous" && !$("#a_consent").checked) bad.add("consent");
+
+  const rawFull = val("fullName").replace(/\s+/g, " ");
+  const rawGroup = val("groupNumber");
+  const rawPhone = val("phone");
+  const rawEmail = val("email").toLowerCase();
+
+  let person = null;
+  if (mode === "public") {
+    const ph = normPhone(rawPhone);
+    if (rawFull.length < 3 || rawFull.length > 100 || rawFull.split(" ").length < 2) bad.add("fullName");
+    if (rawGroup.length < 2 || rawGroup.length > 20) bad.add("groupNumber");
+    if (!ph) bad.add("phone");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rawEmail) || rawEmail.length > 120) bad.add("email");
+    person = { fullName: rawFull, groupNumber: rawGroup, phone: ph, email: rawEmail };
+  } else {
+    const anyFilled = !!(rawFull || rawGroup || rawPhone || rawEmail);
+    if (anyFilled) {
+      let ph = "";
+      if (rawFull && (rawFull.length < 3 || rawFull.length > 100 || rawFull.split(" ").length < 2)) bad.add("fullName");
+      if (rawGroup && (rawGroup.length < 2 || rawGroup.length > 20)) bad.add("groupNumber");
+      if (rawPhone) {
+        const np = normPhone(rawPhone);
+        if (!np) bad.add("phone"); else ph = np;
+      }
+      if (rawEmail && (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rawEmail) || rawEmail.length > 120)) bad.add("email");
+      if (!$("#a_consent").checked) bad.add("consent");
+      person = { fullName: rawFull, groupNumber: rawGroup, phone: ph, email: rawEmail };
+    }
+  }
+
   $$(".field", form).forEach(f => f.classList.toggle("invalid", bad.has(f.dataset.f)));
   return bad.size ? null : { ...out, person };
 }
 
 async function submitTicket(mode, form) {
-  if (form.querySelector('[name="website"]').value) return; // bot tələsi
+  if (form.querySelector('[name="website"]').value) return;
   const p = mode === "public" ? "p" : "a";
   const data = validate(p, mode);
   if (!data) {
-    toast("Qırmızı ilə işarələnmiş sahələri düzəldin.", "bad");
+    toast("Qırmızı ilə işarələnmiş sahələri yoxlayın.", "bad");
     form.querySelector(".field.invalid")?.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
   if (!configured) return toast("Firebase konfiqurasiyası daxil edilməyib.", "bad");
+
   const last = +localStorage.getItem("tgt_last_submit") || 0;
-  if (Date.now() - last < 60000) return toast("Növbəti müraciəti 1 dəqiqə sonra göndərə bilərsiniz.", "warn");
+  if (Date.now() - last < 45000) return toast("Növbəti müraciəti bir qədər sonra göndərə bilərsiniz.", "warn");
 
   const btn = form.querySelector('button[type="submit"]');
   const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Göndərilir…';
   try {
     const code = genCode(), pin = genPin();
     const id = await ticketIdFrom(code, pin);
-    const batch = writeBatch(db);
-    batch.set(doc(db, "tickets", id), {
+    const hasVault = mode === "anonymous" && !!data.person;
+    const ticketDoc = {
       trackingCode: code, mode, type: data.type, category: data.category,
       subject: data.subject, body: data.body, status: "new",
       publicSender: mode === "public" ? data.person : null,
-      consentAccepted: mode === "anonymous",
+      consentAccepted: mode === "anonymous" ? true : false,
       unreadForAdmin: 1, unreadForStudent: 0, lastSender: "student",
       createdAt: serverTimestamp(), lastActivityAt: serverTimestamp()
-    });
-    if (mode === "anonymous") {
+    };
+    const batch = writeBatch(db);
+    batch.set(doc(db, "tickets", id), ticketDoc);
+    if (hasVault) {
       batch.set(doc(db, "vault_identities", id), {
         ticketId: id, trackingCode: code, ...data.person,
         consentAccepted: true, createdAt: serverTimestamp()
@@ -444,15 +758,19 @@ async function submitTicket(mode, form) {
     await batch.commit();
     localStorage.setItem("tgt_last_submit", Date.now());
     addLocal({ id, code, pin, mode, subject: data.subject, createdAt: Date.now() });
-    form.reset(); $$("[data-cnt]", form).forEach(c => c.textContent = c.textContent.replace(/^\d+/, "0"));
+    form.reset();
+    syncAnonConsentVisibility();
+    $$("[data-cnt]", form).forEach(c => c.textContent = c.textContent.replace(/^\d+/, "0"));
     $("#sCode").textContent = code; $("#sPin").textContent = pin;
-    $("#sMode").textContent = mode === "anonymous" ? "🔒 Anonim müraciət — kimliyiniz operatorlara göstərilmir." : "👤 Anonim olmayan müraciət";
+    $("#sMode").textContent = mode === "anonymous"
+      ? (hasVault ? "Anonim müraciət — məxfi əlaqə qeydi qorunan bazada saxlanıldı." : "Tam anonim müraciət — şəxsi məlumat qeyd edilmədi.")
+      : "Anonim olmayan müraciət";
     $("#sChat").onclick = () => openChat(id);
-    $("#sCopy").onclick = () => navigator.clipboard?.writeText(`BDU Hüquq TGT\nİzləmə kodu: ${code}\nPIN: ${pin}`).then(() => toast("Kopyalandı", "ok"), () => toast("Kopyalamaq alınmadı", "bad"));
+    $("#sCopy").onclick = () => navigator.clipboard?.writeText(`BDU Hüquq TGT\nİzləmə kodu: ${code}\nPIN: ${pin}`).then(() => toast("Kod və PIN kopyalandı", "ok"), () => toast("Kopyalamaq alınmadı", "bad"));
     go("success");
   } catch (e) {
     console.error(e);
-    toast("Göndərmək alınmadı. İnterneti yoxlayıb yenidən cəhd edin.", "bad");
+    toast("Göndərmək alınmadı. İnternet bağlantısını və qaydaları yoxlayın.", "bad");
   } finally { btn.disabled = false; btn.innerHTML = old; }
 }
 $("#formPublic").addEventListener("submit", e => { e.preventDefault(); submitTicket("public", e.target); });
@@ -467,7 +785,7 @@ function show(v) {
   $$(".bnav button").forEach(b => b.classList.toggle("active", b.dataset.go === v || (v === "chat" && b.dataset.go === "mine")));
   if (v === "chat") startChat(currentId); else stopChat();
   if (v === "mine") renderMine(); else stopMine();
-  if (v !== "chat") window.scrollTo(0, 0);
+  if (v !== "chat") window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function go(v) { if (location.hash === "#" + v) show(v); else location.hash = v; }
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
@@ -483,15 +801,26 @@ function renderMine() {
   stopMine();
   const list = loadLocal(), box = $("#mineList");
   if (!list.length) {
-    box.innerHTML = `<div class="card empty"><div class="e">📭</div>Bu telefonda hələ müraciət yoxdur.<br><a href="#home" data-go="home" class="btn sm ghost" style="margin-top:12px">Müraciət göndər</a></div>`;
+    box.innerHTML = `<div class="card empty">
+      <div class="e-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      Bu cihazda hələ qeydə alınmış müraciət yoxdur.<br>
+      <a href="#home" data-go="home" class="btn sm ghost" style="margin-top:14px">Yeni müraciət göndər</a>
+    </div>`;
     return;
   }
   box.innerHTML = list.map(t => `
     <div class="tk" data-open="${t.id}">
       <div class="tk-top"><b>${esc(t.code)}</b><span class="badge st-new" data-st="${t.id}">…</span></div>
       <div class="tk-sub">${esc(t.subject)}</div>
-      <div class="tk-meta"><span>${t.mode === "anonymous" ? "🔒 Anonim" : "👤 Açıq"}</span><span>${fmtDate(t.createdAt)}</span><span>PIN: ${esc(t.pin)}</span><span class="unread" data-un="${t.id}" hidden></span></div>
-      <button class="rm" data-rm="${t.id}" title="Bu telefondan sil">🗑</button>
+      <div class="tk-meta">
+        <span>${t.mode === "anonymous" ? "Anonim" : "Açıq"}</span>
+        <span>${fmtDate(t.createdAt)}</span>
+        <span>PIN: ${esc(t.pin)}</span>
+        <span class="unread" data-un="${t.id}" hidden></span>
+      </div>
+      <button class="rm" data-rm="${t.id}" title="Bu cihazdan sil" aria-label="Sil">
+        <svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg>
+      </button>
     </div>`).join("");
   if (!db) return;
   list.forEach(t => {
@@ -509,7 +838,7 @@ $("#mineList").addEventListener("click", e => {
   const rm = e.target.closest("[data-rm]");
   if (rm) {
     e.stopPropagation();
-    if (confirm("Bu müraciət yalnız bu telefonun siyahısından silinsin? (Kodu və PIN-i yadda saxlamısınızsa sonra yenidən daxil ola bilərsiniz.)")) {
+    if (confirm("Bu müraciət yalnız bu cihazın siyahısından silinsin? (Kodu və PIN-i saxlamısınızsa yenidən bərpa edə bilərsiniz.)")) {
       saveLocal(loadLocal().filter(x => x.id !== rm.dataset.rm)); renderMine(); watchDots();
     }
     return;
@@ -557,7 +886,7 @@ function startChat(id) {
     const [lbl, cls] = STATUS[ticket.status] || STATUS.new;
     $("#cCode").textContent = ticket.trackingCode; $("#cSubject").textContent = ticket.subject;
     $("#cStatus").textContent = lbl; $("#cStatus").className = "badge " + cls;
-    $("#cInfo").innerHTML = `<span>${ticket.mode === "anonymous" ? "🔒 <b>Anonim</b>" : "👤 <b>Açıq</b>"}</span><span>Növ: <b>${esc(TYPES[ticket.type] || ticket.type)}</b></span><span>Kateqoriya: <b>${esc(CATS[ticket.category] || ticket.category)}</b></span>`;
+    $("#cInfo").innerHTML = `<span>Rejim: <b>${ticket.mode === "anonymous" ? "Anonim" : "Açıq"}</b></span><span>Növ: <b>${esc(TYPES[ticket.type] || ticket.type)}</b></span><span>Kateqoriya: <b>${esc(CATS[ticket.category] || ticket.category)}</b></span>`;
     renderMsgs(); markRead();
   }, err => { console.error(err); toast("Müraciəti yükləmək alınmadı.", "bad"); }));
   chatUnsubs.push(onSnapshot(query(collection(db, "tickets", id, "messages"), orderBy("createdAt", "asc")), qs => {
@@ -569,13 +898,13 @@ function renderMsgs() {
   const box = $("#cMsgs");
   if (!ticket) return;
   const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
-  let html = `<div class="sysmsg">Müraciət ${fmtDate(ticket.createdAt)} tarixində göndərilib</div>
-    <div class="bub orig"><div class="who">📝 Müraciət mətni</div><b>${esc(ticket.subject)}</b>\n${esc(ticket.body)}</div>`;
-  if (!msgs.length) html += `<div class="sysmsg">TGT tezliklə cavab verəcək. Əlavə məlumatı buradan yaza bilərsiniz.</div>`;
+  let html = `<div class="sysmsg">Müraciət tarixi: ${fmtDate(ticket.createdAt)}</div>
+    <div class="bub orig"><div class="who">Müraciət mətni</div><b>${esc(ticket.subject)}</b>\n${esc(ticket.body)}</div>`;
+  if (!msgs.length) html += `<div class="sysmsg">TGT tezliklə cavab verəcək. Əlavə qeydiniz varsa yaza bilərsiniz.</div>`;
   html += msgs.map(m => m.senderRole === "admin"
-    ? `<div class="bub them"><div class="who">🎓 TGT Admin</div>${esc(m.text)}<div class="meta">${fmtDate(m.createdAt)}</div></div>`
+    ? `<div class="bub them"><div class="who">TGT Admin</div>${esc(m.text)}<div class="meta">${fmtDate(m.createdAt)}</div></div>`
     : `<div class="bub me">${esc(m.text)}<div class="meta">${fmtDate(m.createdAt)}</div></div>`).join("");
-  if (ticket.status === "resolved") html += `<div class="sysmsg">✅ Bu müraciət həll edilmiş kimi qeyd olunub</div>`;
+  if (ticket.status === "resolved") html += `<div class="sysmsg">Bu müraciət həll edilmiş kimi qeyd olunub</div>`;
   box.innerHTML = html;
   if (nearBottom || box.dataset.first !== chatFor) { box.scrollTop = box.scrollHeight; box.dataset.first = chatFor; }
 }
