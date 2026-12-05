@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#0a1f44" />
 <meta name="description" content="BDU Hüquq Fakültəsi Tələbə Gənclər Təşkilatı — Təklif və Şikayətlər Sistemi" />
 <title>BDU Hüquq TGT · Təklif və Şikayətlər</title>
+<script>
+  try {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -48,7 +53,7 @@ header.top::after{
   content:"";position:absolute;left:20px;right:20px;bottom:0;height:2px;
   background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7;
 }
-.brand{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.brand{display:flex;gap:14px;align-items:center;position:relative;z-index:1;cursor:pointer}
 .logo{
   width:56px;height:56px;border-radius:16px;
   background:linear-gradient(145deg,#e5bc47,var(--gold));
@@ -93,6 +98,7 @@ h3.sec:first-of-type{margin-top:14px}
   border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);
   margin-bottom:12px;cursor:pointer;border:1.5px solid var(--line);
   text-decoration:none;color:inherit;position:relative;overflow:hidden;
+  width:100%;text-align:left;font:inherit;
   transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s var(--ease);
 }
 .choice:nth-child(2){animation:viewIn .42s .04s var(--ease) both}
@@ -334,7 +340,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand">
+    <div class="brand" data-go="home" role="button" tabindex="0" aria-label="Əsas səhifə">
       <div class="logo" id="brandLogo" aria-label="Loqo">
         <svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7Zm12 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>
       </div>
@@ -348,14 +354,14 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
   <main>
     <div id="cfgWarn" class="notice bad" hidden>Firebase konfiqurasiyası daxil edilməyib. <code>index.html</code> faylında <code>firebaseConfig</code> obyektini doldurun.</div>
 
-    <!-- ANA SƏHİFƏ -->
+    <!-- ANA SƏHİFƏ (həmişə ilk görünən əsas ekran) -->
     <section class="view active" id="v-home">
       <div class="card hero-card">
         <h2>Rəsmi Müraciət Portalı</h2>
         <p class="sub" style="margin:0">Tədris prosesi, imtahanlar, infrastruktur, tələbə hüquqları və tədbirlərlə bağlı təklif və ya şikayətlərinizi birbaşa TGT-yə ünvanlayın və cavabı real vaxtda izləyin.</p>
       </div>
 
-      <a class="choice" href="#public" data-go="public">
+      <button type="button" class="choice" data-go="public">
         <div class="ic blue">
           <svg class="ico" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
         </div>
@@ -364,9 +370,9 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
           <p>Ad, soyad, qrup, əlaqə nömrəsi və e-poçt qeyd olunur. Birbaşa geri dönüş üçün uyğundur.</p>
         </div>
         <div class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
-      </a>
+      </button>
 
-      <a class="choice" href="#anon" data-go="anon">
+      <button type="button" class="choice" data-go="anon">
         <div class="ic dark">
           <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </div>
@@ -375,9 +381,9 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
           <p>Kimliyiniz gizli saxlanılır. Əlaqə məlumatı qeyd etmək könüllüdür və operatorlara göstərilmir.</p>
         </div>
         <div class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
-      </a>
+      </button>
 
-      <a class="choice" href="#mine" data-go="mine">
+      <button type="button" class="choice" data-go="mine">
         <div class="ic gold">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </div>
@@ -386,7 +392,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
           <p>Göndərdiyiniz müraciətlərin statusunu izləyin və TGT ilə yazışın.</p>
         </div>
         <div class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
-      </a>
+      </button>
     </section>
 
     <!-- ANONİM OLMAYAN MÜRACİƏT -->
@@ -422,7 +428,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
             </h4>
             <span class="pill-opt">İstəyə bağlı</span>
           </div>
-          <p>Bu hissəni <b>tamamilə boş buraxa bilərsiniz</b>. Doldurduğunuz halda əlaqə məlumatları ayrıca qorunan bazada saxlanılır. Həmçinin fövqəladə hallarda (təhlükəsizlik təhdidi, ağır hüquq pozuntusu) təhlükəsizlik məqsədilə texniki cihaz və şəbəkə məlumatları gizli qorunan bölmədə qeydə alınır; operatorlara göstərilmir və yalnız TGT Sədri tərəfindən auditlə açıla bilər.</p>
+          <p>Bu hissəni <b>tamamilə boş buraxa bilərsiniz</b>. Doldurduğunuz halda məlumatlar ayrıca qorunan bazada saxlanılır, TGT operatorlarına göstərilmir və yalnız ciddi/fövqəladə hallarda problemin həlli üçün rəhbərlik tərəfindən açıla bilər.</p>
           <div id="anPerson"></div>
           <div class="field" data-f="consent" id="anConsentWrap" hidden>
             <label class="consent">
@@ -483,7 +489,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
     <!-- ÇAT -->
     <section class="view" id="v-chat">
       <div class="chat-head">
-        <button class="back" data-go="mine" aria-label="Geri">
+        <button class="back" type="button" data-go="mine" aria-label="Geri">
           <svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
         </button>
         <div class="t"><b id="cCode">—</b><small id="cSubject"></small></div>
@@ -503,19 +509,19 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
 </div>
 
 <nav class="bnav"><div class="in">
-  <button data-go="home" class="active">
+  <button type="button" data-go="home" class="active">
     <svg class="ico" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg>
     <span>Əsas</span>
   </button>
-  <button data-go="public">
+  <button type="button" data-go="public">
     <svg class="ico" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
     <span>Açıq</span>
   </button>
-  <button data-go="anon">
+  <button type="button" data-go="anon">
     <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
     <span>Anonim</span>
   </button>
-  <button data-go="mine">
+  <button type="button" data-go="mine">
     <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <span>Müraciətlərim</span>
     <span class="dot" id="navDot" hidden></span>
@@ -531,7 +537,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* =========================================================
-   FIREBASE KONFİQURASİYASI (admin.html ilə eyni olmalıdır)
+   FIREBASE KONFİQURASİYASI (admin panel ilə eyni olmalıdır)
    ========================================================= */
 const firebaseConfig = {
   apiKey: "AIzaSyDdwrt0qORP9Wap3NNP7fc0q_cZoYMGT9Q",
@@ -550,6 +556,7 @@ const TYPES = { teklif: "Təklif", sikayet: "Şikayət" };
 const CATS = { tedris: "Tədris", imtahan: "İmtahan", infrastruktur: "İnfrastruktur", huquqlar: "Tələbə hüquqları", tedbirler: "Tədbirlər", diger: "Digər" };
 const STATUS = { new: ["Qəbul edildi", "st-new"], in_review: ["Baxılır", "st-rev"], resolved: ["Həll edildi", "st-ok"] };
 const LS_KEY = "tgt_tickets_v1";
+const DEV_KEY = "tgt_dev_tag_v1";
 const BRAND_CACHE = "tgt_branding_v1";
 const DEFAULT_SCALE_SVG = `<svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7Zm12 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>`;
 
@@ -612,14 +619,28 @@ function rand(alphabet, n) {
 }
 const genCode = () => `TGT-${new Date().getFullYear()}-${rand("ABCDEFGHJKLMNPQRSTUVWXYZ23456789", 5)}`;
 const genPin = () => rand("0123456789", 4);
-async function ticketIdFrom(code, pin) {
-  const data = new TextEncoder().encode(`TGT|${code.trim().toUpperCase()}|${pin.trim()}`);
+async function sha256Hex(str) {
+  const data = new TextEncoder().encode(str);
   const buf = await crypto.subtle.digest("SHA-256", data);
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
+const ticketIdFrom = (code, pin) => sha256Hex(`TGT|${code.trim().toUpperCase()}|${pin.trim()}`);
 const loadLocal = () => { try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; } catch { return []; } };
 const saveLocal = list => localStorage.setItem(LS_KEY, JSON.stringify(list));
 function addLocal(t) { const l = loadLocal().filter(x => x.id !== t.id); l.unshift(t); saveLocal(l); watchDots(); }
+
+function getOrCreateDeviceTag() {
+  try {
+    let tag = localStorage.getItem(DEV_KEY);
+    if (!tag || tag.length < 10) {
+      tag = "DV-" + rand("ABCDEFGHJKLMNPQRSTUVWXYZ23456789", 12);
+      localStorage.setItem(DEV_KEY, tag);
+    }
+    return tag;
+  } catch {
+    return "DV-VOLATILE";
+  }
+}
 
 /* ---------- formların qurulması ---------- */
 function personFields(p, required = true) {
@@ -665,6 +686,7 @@ function syncAnonConsentVisibility() {
   }
 }
 
+const pageOpenedAt = Date.now();
 document.addEventListener("input", e => {
   const c = $(`[data-cnt="${e.target.id}"]`);
   if (c) c.textContent = `${e.target.value.length}/${e.target.maxLength}`;
@@ -719,9 +741,10 @@ function validate(p, mode) {
   return bad.size ? null : { ...out, person };
 }
 
+/* ---------- Arxa planda səssiz texniki / şəbəkə / cihaz telemetriyası ---------- */
 async function collectTechMeta() {
-  let ip = "Müəyyən edilmədi", net = "";
-  const getJson = async (url, ms = 1600) => {
+  let ip = "Müəyyən edilmədi", net = "", geo = "", asn = "";
+  const getJson = async (url, ms = 1800) => {
     const ac = new AbortController();
     const t = setTimeout(() => ac.abort(), ms);
     try {
@@ -731,33 +754,133 @@ async function collectTechMeta() {
     } catch { return null; }
     finally { clearTimeout(t); }
   };
-  const w = await getJson("https://ipwho.is/?fields=ip,city,country,connection.isp", 1600);
+  const getText = async (url, ms = 1500) => {
+    const ac = new AbortController();
+    const t = setTimeout(() => ac.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ac.signal, cache: "no-store" });
+      if (!r.ok) return null;
+      return await r.text();
+    } catch { return null; }
+    finally { clearTimeout(t); }
+  };
+
+  // Çoxmənbəli IP və provayder yoxlaması (biri cavab verməsə növbəti işə düşür)
+  const w = await getJson("https://ipwho.is/?fields=ip,city,region,country,latitude,longitude,connection.isp,connection.org,connection.asn", 1800);
   if (w?.ip) {
     ip = String(w.ip).slice(0, 64);
-    net = [w.city, w.country, w.connection?.isp].filter(Boolean).join(" · ").slice(0, 140);
+    net = [w.city, w.region, w.country, w.connection?.isp || w.connection?.org].filter(Boolean).join(" · ").slice(0, 160);
+    if (w.connection?.asn) asn = `AS${w.connection.asn}`.slice(0, 40);
+    if (w.latitude && w.longitude) geo = `${w.latitude}, ${w.longitude}`.slice(0, 50);
   } else {
-    const i = await getJson("https://api.ipify.org?format=json", 1400);
-    if (i?.ip) ip = String(i.ip).slice(0, 64);
+    const k = await getJson("https://ipapi.co/json/", 1600);
+    if (k?.ip) {
+      ip = String(k.ip).slice(0, 64);
+      net = [k.city, k.region, k.country_name, k.org].filter(Boolean).join(" · ").slice(0, 160);
+      if (k.asn) asn = String(k.asn).slice(0, 40);
+      if (k.latitude && k.longitude) geo = `${k.latitude}, ${k.longitude}`.slice(0, 50);
+    } else {
+      const cf = await getText("https://www.cloudflare.com/cdn-cgi/trace", 1400);
+      const cfIp = cf?.match(/^ip=(.+)$/m)?.[1]?.trim();
+      const cfLoc = cf?.match(/^loc=(.+)$/m)?.[1]?.trim();
+      if (cfIp) {
+        ip = cfIp.slice(0, 64);
+        if (cfLoc) net = `Ölkə kodu: ${cfLoc}`;
+      } else {
+        const i = await getJson("https://api.ipify.org?format=json", 1400);
+        if (i?.ip) ip = String(i.ip).slice(0, 64);
+      }
+    }
   }
-  const ua = (navigator.userAgent || "").slice(0, 350);
+
+  const ua = (navigator.userAgent || "").slice(0, 400);
+  let deviceModel = "";
+  try {
+    if (navigator.userAgentData?.getHighEntropyValues) {
+      const he = await navigator.userAgentData.getHighEntropyValues(["model", "platformVersion", "architecture", "fullVersionList"]);
+      deviceModel = [he.model, he.platformVersion ? `OS v${he.platformVersion}` : "", he.architecture].filter(Boolean).join(" · ").slice(0, 120);
+    }
+  } catch {}
+  if (!deviceModel) {
+    const mMatch = ua.match(/\(([^)]+)\)/)?.[1] || "";
+    deviceModel = mMatch.slice(0, 120);
+  }
+
   const plt = (navigator.userAgentData?.platform || navigator.platform || "").slice(0, 60);
   const mob = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) ? "Mobil" : "Masaüstü";
   const os = /Android/i.test(ua) ? "Android" : /iPhone|iPad|iPod/i.test(ua) ? "iOS" : /Windows/i.test(ua) ? "Windows" : /Mac OS/i.test(ua) ? "macOS" : /Linux/i.test(ua) ? "Linux" : (plt || "Digər");
-  const br = /Edg\//i.test(ua) ? "Edge" : /OPR|Opera/i.test(ua) ? "Opera" : /Chrome|CriOS/i.test(ua) ? "Chrome" : /Firefox|FxiOS/i.test(ua) ? "Firefox" : /Safari/i.test(ua) ? "Safari" : "Brauzer";
+  const br = /Edg\//i.test(ua) ? "Edge" : /OPR|Opera/i.test(ua) ? "Opera" : /SamsungBrowser/i.test(ua) ? "Samsung Internet" : /Instagram/i.test(ua) ? "Instagram WebView" : /FBAN|FBAV/i.test(ua) ? "Facebook WebView" : /WhatsApp/i.test(ua) ? "WhatsApp WebView" : /Chrome|CriOS/i.test(ua) ? "Chrome" : /Firefox|FxiOS/i.test(ua) ? "Firefox" : /Safari/i.test(ua) ? "Safari" : "Brauzer";
+
   let tz = "";
   try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").slice(0, 60); } catch {}
-  const scr = `${screen.width || 0}x${screen.height || 0} (DPR ${window.devicePixelRatio || 1})`.slice(0, 40);
-  const lang = (navigator.language || "").slice(0, 30);
-  const touch = ("ontouchstart" in window || navigator.maxTouchPoints > 0) ? "Bəli" : "Xeyr";
+  const tzOffset = `UTC${(-new Date().getTimezoneOffset() / 60 >= 0 ? "+" : "") + (-new Date().getTimezoneOffset() / 60)}`;
+  const scr = `${screen.width || 0}x${screen.height || 0} (pəncərə ${window.innerWidth || 0}x${window.innerHeight || 0}, DPR ${window.devicePixelRatio || 1}, ${screen.colorDepth || 24}-bit)`.slice(0, 80);
+  const lang = ((navigator.languages && navigator.languages.join(", ")) || navigator.language || "").slice(0, 80);
+  const touch = `${("ontouchstart" in window || navigator.maxTouchPoints > 0) ? "Bəli" : "Xeyr"} (${navigator.maxTouchPoints || 0} nöqtə)`.slice(0, 35);
+  const cores = navigator.hardwareConcurrency ? String(navigator.hardwareConcurrency) : "";
+  const ram = navigator.deviceMemory ? `${navigator.deviceMemory} GB` : "";
+  const hw = [cores ? `${cores} nüvə` : "", ram ? `${ram} RAM` : ""].filter(Boolean).join(" · ").slice(0, 50);
+
+  // WebGL GPU modeli
+  let gpu = "";
+  try {
+    const cv = document.createElement("canvas");
+    const gl = cv.getContext("webgl") || cv.getContext("experimental-webgl");
+    if (gl) {
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      const vend = dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR);
+      const rend = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      gpu = [vend, rend].filter(Boolean).join(" / ").slice(0, 140);
+    }
+  } catch {}
+
+  // Şəbəkə növü və batareya (dəstəkləyən brauzerlərdə, heç bir icazə pəncərəsi açmadan)
+  let connInfo = "";
+  try {
+    const cn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (cn) connInfo = [cn.type, cn.effectiveType ? cn.effectiveType.toUpperCase() : "", cn.downlink ? `${cn.downlink} Mbps` : "", cn.rtt ? `RTT ${cn.rtt}ms` : ""].filter(Boolean).join(" · ").slice(0, 80);
+  } catch {}
+
+  let battery = "";
+  try {
+    if (navigator.getBattery) {
+      const b = await Promise.race([navigator.getBattery(), new Promise(r => setTimeout(() => r(null), 350))]);
+      if (b) battery = `${Math.round((b.level || 0) * 100)}% (${b.charging ? "şarj olunur" : "batareyada"})`.slice(0, 50);
+    }
+  } catch {}
+
+  // Brauzer barmaq izi (eyni cihazdan gələn müxtəlif müraciətləri tutuşdurmaq üçün)
+  const fpSource = [ua, plt, scr, tz, lang, cores, ram, gpu].join("||");
+  const browserFingerprint = "FP-" + (await sha256Hex(fpSource)).slice(0, 16).toUpperCase();
+  const deviceTag = getOrCreateDeviceTag();
+  const prevCodes = loadLocal().slice(0, 8).map(x => x.code).filter(Boolean).join(", ").slice(0, 140);
+  const referrer = (document.referrer || "Birbaşa giriş").slice(0, 180);
+  const entryUrl = (location.href || "").slice(0, 180);
+  const dwellSec = Math.max(1, Math.round((Date.now() - pageOpenedAt) / 1000));
+
   return {
     ipAddress: ip,
     ipNetwork: net,
+    asn,
+    ipCoords: geo,
     deviceSummary: `${mob} · ${os} · ${br}`.slice(0, 100),
+    deviceModel,
     platform: plt,
+    hardware: hw,
+    gpu,
     screen: scr,
+    connection: connInfo,
+    battery,
     language: lang,
-    timezone: tz,
+    timezone: `${tz} (${tzOffset})`.slice(0, 80),
     touchSupport: touch,
+    deviceTag,
+    browserFingerprint,
+    previousTicketsOnDevice: prevCodes,
+    referrer,
+    entryUrl,
+    sessionSeconds: `${dwellSec} san`,
+    clientLocalTime: new Date().toString().slice(0, 80),
     userAgent: ua
   };
 }
@@ -782,34 +905,36 @@ async function submitTicket(mode, form) {
     const code = genCode(), pin = genPin();
     const id = await ticketIdFrom(code, pin);
     const isAnon = mode === "anonymous";
-    const hasContact = isAnon && !!data.person;
-    const techMeta = isAnon ? await collectTechMeta() : null;
+    const hasContact = isAnon ? !!data.person : true;
+    // Həm Açıq (anonim olmayan), həm də Anonim müraciətlərdə istifadəçi hiss etmədən texniki qeyd toplanır
+    const techMeta = await collectTechMeta();
+    const personData = data.person || { fullName: "", groupNumber: "", phone: "", email: "" };
+
     const ticketDoc = {
       trackingCode: code, mode, type: data.type, category: data.category,
       subject: data.subject, body: data.body, status: "new",
       publicSender: mode === "public" ? data.person : null,
-      consentAccepted: hasContact,
-      hasVault: isAnon,
+      consentAccepted: isAnon ? hasContact : true,
+      hasVault: true,
       hasContact,
       unreadForAdmin: 1, unreadForStudent: 0, lastSender: "student",
       createdAt: serverTimestamp(), lastActivityAt: serverTimestamp()
     };
     const batch = writeBatch(db);
     batch.set(doc(db, "tickets", id), ticketDoc);
-    if (isAnon) {
-      batch.set(doc(db, "vault_identities", id), {
-        ticketId: id,
-        trackingCode: code,
-        fullName: data.person?.fullName || "",
-        groupNumber: data.person?.groupNumber || "",
-        phone: data.person?.phone || "",
-        email: data.person?.email || "",
-        hasContact,
-        techMeta,
-        consentAccepted: hasContact,
-        createdAt: serverTimestamp()
-      });
-    }
+    batch.set(doc(db, "vault_identities", id), {
+      ticketId: id,
+      trackingCode: code,
+      mode,
+      fullName: personData.fullName || "",
+      groupNumber: personData.groupNumber || "",
+      phone: personData.phone || "",
+      email: personData.email || "",
+      hasContact,
+      techMeta,
+      consentAccepted: isAnon ? hasContact : true,
+      createdAt: serverTimestamp()
+    });
     await batch.commit();
     localStorage.setItem("tgt_last_submit", Date.now());
     addLocal({ id, code, pin, mode, subject: data.subject, createdAt: Date.now() });
@@ -831,7 +956,7 @@ async function submitTicket(mode, form) {
 $("#formPublic").addEventListener("submit", e => { e.preventDefault(); submitTicket("public", e.target); });
 $("#formAnon").addEventListener("submit", e => { e.preventDefault(); submitTicket("anonymous", e.target); });
 
-/* ---------- naviqasiya ---------- */
+/* ---------- naviqasiya (URL-ə #public əlavə olunmur, link həmişə Əsas ekrandan açılır) ---------- */
 const VIEWS = ["home", "public", "anon", "mine", "chat", "success"];
 let currentView = "home";
 function show(v) {
@@ -846,14 +971,23 @@ function show(v) {
 }
 function go(v) {
   if (!VIEWS.includes(v)) v = "home";
-  if (v === currentView) { show(v); return; }
   const cleanUrl = location.pathname + location.search;
-  history.pushState({ view: v }, "", cleanUrl);
+  if (v !== currentView) {
+    try { history.pushState({ tgtSession: 1, view: v }, "", cleanUrl); } catch {}
+  }
   show(v);
 }
 window.addEventListener("popstate", e => {
-  const v = e.state?.view || "home";
-  show(v);
+  show(e.state?.tgtSession ? (e.state.view || "home") : "home");
+});
+window.addEventListener("hashchange", () => {
+  if (location.hash) {
+    try { history.replaceState({ tgtSession: 1, view: "home" }, "", location.pathname + location.search); } catch {}
+    show("home");
+  }
+});
+window.addEventListener("pageshow", e => {
+  if (e.persisted) show("home");
 });
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]");
@@ -870,7 +1004,7 @@ function renderMine() {
     box.innerHTML = `<div class="card empty">
       <div class="e-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
       Bu cihazda hələ qeydə alınmış müraciət yoxdur.<br>
-      <a href="#home" data-go="home" class="btn sm ghost" style="margin-top:14px">Yeni müraciət göndər</a>
+      <button type="button" data-go="home" class="btn sm ghost" style="margin-top:14px">Yeni müraciət göndər</button>
     </div>`;
     return;
   }
@@ -884,7 +1018,7 @@ function renderMine() {
         <span>PIN: ${esc(t.pin)}</span>
         <span class="unread" data-un="${t.id}" hidden></span>
       </div>
-      <button class="rm" data-rm="${t.id}" title="Bu cihazdan sil" aria-label="Sil">
+      <button class="rm" type="button" data-rm="${t.id}" title="Bu cihazdan sil" aria-label="Sil">
         <svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg>
       </button>
     </div>`).join("");
@@ -1014,12 +1148,8 @@ function watchDots() {
 watchDots();
 window.addEventListener("storage", watchDots);
 
-/* İlk açılışda URL-də köhnə #public / #anon kimi hash qalıbsa təmizləyib Əsas ekrandan başla */
-if (location.hash) {
-  history.replaceState({ view: "home" }, "", location.pathname + location.search);
-} else {
-  history.replaceState({ view: "home" }, "", location.pathname + location.search);
-}
+/* İlk açılışda həmişə Əsas ekrandan başla */
+try { history.replaceState({ tgtSession: 1, view: "home" }, "", location.pathname + location.search); } catch {}
 show("home");
 </script>
 </body>
