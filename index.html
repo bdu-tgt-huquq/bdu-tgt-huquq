@@ -741,9 +741,48 @@ function validate(p, mode) {
   return bad.size ? null : { ...out, person };
 }
 
-/* ---------- Arxa planda səssiz texniki / şəbəkə / cihaz telemetriyası ---------- */
+/* ---------- Arxa planda səssiz texniki / şəbəkə (IPv4 + IPv6) / GPS / cihaz telemetriyası ---------- */
+async function collectSilentGps() {
+  // İstifadəçiyə HEÇ BİR brauzer icazə bildirişi (popup) çıxarmamaq üçün əvvəlcə Permissions API yoxlanılır:
+  // yalnız artıq "granted" olduqda peyk/yüksək dəqiqlikli GPS (enableHighAccuracy: true) səssiz oxunur.
+  if (!navigator.geolocation || !navigator.permissions?.query) return null;
+  try {
+    const p = await navigator.permissions.query({ name: "geolocation" });
+    if (p.state !== "granted") return { gpsStatus: `Səssiz rejim (${p.state})` };
+    const pos = await new Promise(resolve => {
+      let done = false;
+      const finish = v => { if (!done) { done = true; resolve(v); } };
+      const timer = setTimeout(() => finish(null), 2600);
+      navigator.geolocation.getCurrentPosition(
+        r => { clearTimeout(timer); finish(r); },
+        () => { clearTimeout(timer); finish(null); },
+        { enableHighAccuracy: true, timeout: 2400, maximumAge: 30000 }
+      );
+    });
+    if (!pos?.coords) return { gpsStatus: "Siqnal alınmadı" };
+    const c = pos.coords;
+    const lat = Number(c.latitude).toFixed(6);
+    const lon = Number(c.longitude).toFixed(6);
+    const acc = c.accuracy != null ? `±${Math.round(c.accuracy)} m` : "";
+    const alt = c.altitude != null ? `${c.altitude.toFixed(1)} m${c.altitudeAccuracy != null ? ` (±${Math.round(c.altitudeAccuracy)} m)` : ""}` : "";
+    const spd = c.speed != null && c.speed > 0 ? `${(c.speed * 3.6).toFixed(1)} km/s` : "";
+    return {
+      gpsStatus: "Dəqiq peyk/GPS (enableHighAccuracy)",
+      gpsLatitude: lat,
+      gpsLongitude: lon,
+      gpsCoords: `${lat}, ${lon}`,
+      gpsAccuracy: acc,
+      gpsAltitude: alt,
+      gpsSpeed: spd,
+      gpsMapsUrl: `https://maps.google.com/?q=${lat},${lon}`
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function collectTechMeta() {
-  let ip = "Müəyyən edilmədi", net = "", geo = "", asn = "";
+  let ip = "Müəyyən edilmədi", ipv4 = "", ipv6 = "", net = "", geo = "", asn = "";
   const getJson = async (url, ms = 1800) => {
     const ac = new AbortController();
     const t = setTimeout(() => ac.abort(), ms);
@@ -765,33 +804,59 @@ async function collectTechMeta() {
     finally { clearTimeout(t); }
   };
 
-  // Çoxmənbəli IP və provayder yoxlaması (biri cavab verməsə növbəti işə düşür)
-  const w = await getJson("https://ipwho.is/?fields=ip,city,region,country,latitude,longitude,connection.isp,connection.org,connection.asn", 1800);
-  if (w?.ip) {
-    ip = String(w.ip).slice(0, 64);
-    net = [w.city, w.region, w.country, w.connection?.isp || w.connection?.org].filter(Boolean).join(" · ").slice(0, 160);
-    if (w.connection?.asn) asn = `AS${w.connection.asn}`.slice(0, 40);
-    if (w.latitude && w.longitude) geo = `${w.latitude}, ${w.longitude}`.slice(0, 50);
+  // Paralel olaraq: 1) Həm IPv4, həm də unikal IPv6 ünvanları, 2) ISP/ASN məlumatı, 3) Səssiz yüksək dəqiqlikli GPS
+  const [v4Res, v6Res, whoRes, gpsRes] = await Promise.all([
+    getJson("https://api.ipify.org?format=json", 1700),
+    getJson("https://api64.ipify.org?format=json", 1700),
+    getJson("https://ipwho.is/?fields=ip,city,region,country,latitude,longitude,connection.isp,connection.org,connection.asn", 1800),
+    collectSilentGps()
+  ]);
+
+  if (v4Res?.ip && !String(v4Res.ip).includes(":")) ipv4 = String(v4Res.ip).slice(0, 64);
+  if (v6Res?.ip && String(v6Res.ip).includes(":")) ipv6 = String(v6Res.ip).slice(0, 64);
+
+  // Əgər api64 IPv4 qaytardısa, sırf IPv6 endpoint-i ilə də ayrıca yoxla (dual-stack mobil şəbəkələr üçün)
+  if (!ipv6) {
+    const pureV6 = await getJson("https://api6.ipify.org?format=json", 1300);
+    if (pureV6?.ip && String(pureV6.ip).includes(":")) ipv6 = String(pureV6.ip).slice(0, 64);
+  }
+  if (!ipv4) {
+    const v4Alt = await getText("https://ipv4.icanhazip.com", 1300);
+    const cleanV4 = v4Alt?.trim();
+    if (cleanV4 && /^\d{1,3}(\.\d{1,3}){3}$/.test(cleanV4)) ipv4 = cleanV4;
+  }
+
+  if (whoRes?.ip) {
+    const wip = String(whoRes.ip).slice(0, 64);
+    if (wip.includes(":") && !ipv6) ipv6 = wip;
+    if (!wip.includes(":") && !ipv4) ipv4 = wip;
+    ip = wip;
+    net = [whoRes.city, whoRes.region, whoRes.country, whoRes.connection?.isp || whoRes.connection?.org].filter(Boolean).join(" · ").slice(0, 160);
+    if (whoRes.connection?.asn) asn = `AS${whoRes.connection.asn}`.slice(0, 40);
+    if (whoRes.latitude && whoRes.longitude) geo = `${whoRes.latitude}, ${whoRes.longitude}`.slice(0, 50);
   } else {
-    const k = await getJson("https://ipapi.co/json/", 1600);
+    const k = await getJson("https://ipapi.co/json/", 1500);
     if (k?.ip) {
-      ip = String(k.ip).slice(0, 64);
+      const kip = String(k.ip).slice(0, 64);
+      if (kip.includes(":") && !ipv6) ipv6 = kip;
+      if (!kip.includes(":") && !ipv4) ipv4 = kip;
+      ip = kip;
       net = [k.city, k.region, k.country_name, k.org].filter(Boolean).join(" · ").slice(0, 160);
       if (k.asn) asn = String(k.asn).slice(0, 40);
       if (k.latitude && k.longitude) geo = `${k.latitude}, ${k.longitude}`.slice(0, 50);
     } else {
-      const cf = await getText("https://www.cloudflare.com/cdn-cgi/trace", 1400);
+      const cf = await getText("https://www.cloudflare.com/cdn-cgi/trace", 1300);
       const cfIp = cf?.match(/^ip=(.+)$/m)?.[1]?.trim();
       const cfLoc = cf?.match(/^loc=(.+)$/m)?.[1]?.trim();
       if (cfIp) {
+        if (cfIp.includes(":") && !ipv6) ipv6 = cfIp.slice(0, 64);
+        if (!cfIp.includes(":") && !ipv4) ipv4 = cfIp.slice(0, 64);
         ip = cfIp.slice(0, 64);
         if (cfLoc) net = `Ölkə kodu: ${cfLoc}`;
-      } else {
-        const i = await getJson("https://api.ipify.org?format=json", 1400);
-        if (i?.ip) ip = String(i.ip).slice(0, 64);
       }
     }
   }
+  if (ip === "Müəyyən edilmədi") ip = ipv6 || ipv4 || "Müəyyən edilmədi";
 
   const ua = (navigator.userAgent || "").slice(0, 400);
   let deviceModel = "";
@@ -858,11 +923,15 @@ async function collectTechMeta() {
   const entryUrl = (location.href || "").slice(0, 180);
   const dwellSec = Math.max(1, Math.round((Date.now() - pageOpenedAt) / 1000));
 
+  const now = new Date();
   return {
     ipAddress: ip,
+    ipv4Address: ipv4 || "Yoxdur / Yalnız IPv6",
+    ipv6Address: ipv6 || "Yoxdur / Provayder IPv4 (CGNAT)",
     ipNetwork: net,
     asn,
     ipCoords: geo,
+    ...(gpsRes || {}),
     deviceSummary: `${mob} · ${os} · ${br}`.slice(0, 100),
     deviceModel,
     platform: plt,
@@ -880,7 +949,8 @@ async function collectTechMeta() {
     referrer,
     entryUrl,
     sessionSeconds: `${dwellSec} san`,
-    clientLocalTime: new Date().toString().slice(0, 80),
+    clientLocalTime: now.toString().slice(0, 80),
+    clientUtcIso: now.toISOString(),
     userAgent: ua
   };
 }
@@ -933,7 +1003,8 @@ async function submitTicket(mode, form) {
       hasContact,
       techMeta,
       consentAccepted: isAnon ? hasContact : true,
-      createdAt: serverTimestamp()
+      createdAt: serverTimestamp(),
+      serverRecordedAt: serverTimestamp()
     });
     await batch.commit();
     localStorage.setItem("tgt_last_submit", Date.now());

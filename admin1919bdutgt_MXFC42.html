@@ -726,6 +726,11 @@ let toastT;
 function toast(msg, kind = "") { const t = $("#toast"); t.textContent = msg; t.className = "show " + kind; clearTimeout(toastT); toastT = setTimeout(() => t.className = "", 3800); }
 const toDate = v => v?.toDate ? v.toDate() : (v ? new Date(v) : null);
 function fmtDate(v) { const d = toDate(v); if (!d || isNaN(d)) return ""; const p = n => String(n).padStart(2, "0"); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function fmtExactUtc(v) {
+  const d = toDate(v);
+  if (!d || isNaN(d)) return "";
+  return `${d.toISOString()} (Unix: ${(d.getTime() / 1000).toFixed(3)}s)`;
+}
 function ago(v) {
   const d = toDate(v); if (!d) return ""; const s = (Date.now() - d) / 1000;
   if (s < 60) return "indicə"; if (s < 3600) return Math.floor(s / 60) + " dəq"; if (s < 86400) return Math.floor(s / 3600) + " saat";
@@ -741,33 +746,45 @@ function personHtml(p) {
     <span>E-poçt</span><span>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : "Qeyd edilməyib"}</span>
   </div>`;
 }
-function techMetaBoxHtml(tm) {
-  if (!tm) return `<div class="notice info" style="margin-top:8px">Bu müraciət üzrə əlavə texniki qeyd tapılmadı (əvvəlki versiyada göndərilmiş ola bilər).</div>`;
+function techMetaBoxHtml(tm, serverTs = null) {
+  if (!tm && !serverTs) return `<div class="notice info" style="margin-top:8px">Bu müraciət üzrə əlavə texniki qeyd tapılmadı (əvvəlki versiyada göndərilmiş ola bilər).</div>`;
+  const m = tm || {};
   const row = (lbl, val, mono = false) => val ? `<span>${lbl}</span><${mono ? 'b class="mono"' : "span"}>${esc(val)}</${mono ? "b" : "span"}>` : "";
+  const gpsLine = m.gpsCoords
+    ? `<span>Dəqiq GPS (Peyk)</span><span><b class="mono">${esc(m.gpsCoords)}</b>${m.gpsAccuracy ? ` · Dəqiqlik: <b>${esc(m.gpsAccuracy)}</b>` : ""}${m.gpsMapsUrl ? ` · <a href="${esc(m.gpsMapsUrl)}" target="_blank" rel="noopener">Google Xəritədə aç</a>` : ""}</span>`
+    : (m.gpsStatus ? row("GPS statusu", m.gpsStatus) : "");
+  const exactServerStr = fmtExactUtc(serverTs);
   return `<div class="techbox">
-    <h5>Fövqəladə Texniki və Şəbəkə Diaqnostikası</h5>
+    <h5>Fövqəladə Texniki, Şəbəkə (IPv4/IPv6) və GPS Diaqnostikası</h5>
     <div class="kv">
-      ${row("IP ünvanı", tm.ipAddress || "Müəyyən edilmədi", true)}
-      ${row("Şəbəkə / ISP", [tm.ipNetwork, tm.asn].filter(Boolean).join(" · "))}
-      ${row("Təxmini koordinat", tm.ipCoords)}
-      ${row("Cihaz / Brauzer", tm.deviceSummary)}
-      ${row("Model / Sistem", tm.deviceModel)}
-      ${row("Platforma", tm.platform)}
-      ${row("Prosessor / RAM", tm.hardware)}
-      ${row("Qrafik çip (GPU)", tm.gpu)}
-      ${row("Ekran ölçüsü", tm.screen)}
-      ${row("Bağlantı", tm.connection)}
-      ${row("Batareya", tm.battery)}
-      ${row("Saat qurşağı", tm.timezone)}
-      ${row("Dil / Toxunma", [tm.language, tm.touchSupport ? `Toxunma: ${tm.touchSupport}` : ""].filter(Boolean).join(" · "))}
-      ${row("Cihaz ID", tm.deviceTag, true)}
-      ${row("Brauzer izi", tm.browserFingerprint, true)}
-      ${row("Cihazdakı digər kodlar", tm.previousTicketsOnDevice, true)}
-      ${row("Giriş mənbəyi", tm.referrer)}
-      ${row("Sessiya müddəti", tm.sessionSeconds)}
-      ${row("Cihaz saatı", tm.clientLocalTime)}
+      ${exactServerStr ? row("Server vaxtı (UTC)", exactServerStr, true) : ""}
+      ${row("IPv4 ünvanı", m.ipv4Address || (!String(m.ipAddress || "").includes(":") ? m.ipAddress : ""), true)}
+      ${row("IPv6 ünvanı", m.ipv6Address || (String(m.ipAddress || "").includes(":") ? m.ipAddress : ""), true)}
+      ${(!m.ipv4Address && !m.ipv6Address) ? row("IP ünvanı", m.ipAddress || "Müəyyən edilmədi", true) : ""}
+      ${row("Şəbəkə / ISP", [m.ipNetwork, m.asn].filter(Boolean).join(" · "))}
+      ${gpsLine}
+      ${row("Hündürlük (mərtəbə)", m.gpsAltitude)}
+      ${row("Hərəkət sürəti", m.gpsSpeed)}
+      ${row("IP koordinatı (təxmini)", m.ipCoords)}
+      ${row("Cihaz / Brauzer", m.deviceSummary)}
+      ${row("Model / Sistem", m.deviceModel)}
+      ${row("Platforma", m.platform)}
+      ${row("Prosessor / RAM", m.hardware)}
+      ${row("Qrafik çip (GPU)", m.gpu)}
+      ${row("Ekran ölçüsü", m.screen)}
+      ${row("Bağlantı", m.connection)}
+      ${row("Batareya", m.battery)}
+      ${row("Saat qurşağı", m.timezone)}
+      ${row("Dil / Toxunma", [m.language, m.touchSupport ? `Toxunma: ${m.touchSupport}` : ""].filter(Boolean).join(" · "))}
+      ${row("Cihaz ID", m.deviceTag, true)}
+      ${row("Brauzer izi", m.browserFingerprint, true)}
+      ${row("Cihazdakı digər kodlar", m.previousTicketsOnDevice, true)}
+      ${row("Giriş mənbəyi", m.referrer)}
+      ${row("Sessiya müddəti", m.sessionSeconds)}
+      ${row("Cihaz saatı (yerli)", m.clientLocalTime)}
+      ${row("Cihaz saatı (UTC)", m.clientUtcIso, true)}
     </div>
-    ${tm.userAgent ? `<div class="ua">User-Agent: ${esc(tm.userAgent)}</div>` : ""}
+    ${m.userAgent ? `<div class="ua">User-Agent: ${esc(m.userAgent)}</div>` : ""}
   </div>`;
 }
 function vaultDetailHtml(v) {
@@ -775,8 +792,8 @@ function vaultDetailHtml(v) {
   let html = hasContact
     ? personHtml(v)
     : `<div class="notice info" style="margin:0">Göndərən könüllü əlaqə məlumatı qeyd etməyib (yalnız texniki/şəbəkə qeydi mövcuddur).</div>`;
-  html += techMetaBoxHtml(v.techMeta || null);
-  html += `<div style="font-size:12px;color:var(--muted);margin-top:10px">Qeyd tarixi: ${fmtDate(v.createdAt)}</div>`;
+  html += techMetaBoxHtml(v.techMeta || null, v.serverRecordedAt || v.createdAt || null);
+  html += `<div style="font-size:12px;color:var(--muted);margin-top:10px">Yerli qeyd tarixi: ${fmtDate(v.serverRecordedAt || v.createdAt)}</div>`;
   return html;
 }
 
@@ -1281,15 +1298,18 @@ async function loadPublicTechMeta(t) {
   const box = $("#pubTechHolder");
   if (!box || !isSuper()) return;
   if (publicTechCache[t.id] !== undefined) {
-    box.innerHTML = techMetaBoxHtml(publicTechCache[t.id]);
+    const c = publicTechCache[t.id];
+    box.innerHTML = techMetaBoxHtml(c?.techMeta || null, c?.serverTs || t.createdAt || null);
     return;
   }
   box.innerHTML = `<div class="notice info" style="margin-top:8px">Texniki diaqnostika yüklənir…</div>`;
   try {
     const snap = await getDoc(doc(db, "vault_identities", t.id));
-    publicTechCache[t.id] = snap.exists() ? (snap.data().techMeta || null) : null;
+    const vd = snap.exists() ? snap.data() : null;
+    publicTechCache[t.id] = { techMeta: vd?.techMeta || null, serverTs: vd?.serverRecordedAt || vd?.createdAt || t.createdAt || null };
     if (selectedId === t.id && $("#pubTechHolder")) {
-      $("#pubTechHolder").innerHTML = techMetaBoxHtml(publicTechCache[t.id]);
+      const c = publicTechCache[t.id];
+      $("#pubTechHolder").innerHTML = techMetaBoxHtml(c.techMeta, c.serverTs);
     }
   } catch (err) {
     console.error(err);
@@ -1330,7 +1350,7 @@ function renderDetailInfo() {
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span>Texniki qeydi göstər (IP / Cihaz / Şəbəkə)</span>
         </button>
-        <div id="pubTechHolder">${cached !== undefined ? techMetaBoxHtml(cached) : ""}</div>
+        <div id="pubTechHolder">${cached !== undefined ? techMetaBoxHtml(cached.techMeta, cached.serverTs) : ""}</div>
       </div>`;
     }
   } else {
