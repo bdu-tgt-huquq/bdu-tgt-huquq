@@ -349,7 +349,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
     <div id="cfgWarn" class="notice bad" hidden>Firebase konfiqurasiyası daxil edilməyib. <code>index.html</code> faylında <code>firebaseConfig</code> obyektini doldurun.</div>
 
     <!-- ANA SƏHİFƏ -->
-    <section class="view" id="v-home">
+    <section class="view active" id="v-home">
       <div class="card hero-card">
         <h2>Rəsmi Müraciət Portalı</h2>
         <p class="sub" style="margin:0">Tədris prosesi, imtahanlar, infrastruktur, tələbə hüquqları və tədbirlərlə bağlı təklif və ya şikayətlərinizi birbaşa TGT-yə ünvanlayın və cavabı real vaxtda izləyin.</p>
@@ -422,7 +422,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
             </h4>
             <span class="pill-opt">İstəyə bağlı</span>
           </div>
-          <p>Bu hissəni <b>tamamilə boş buraxa bilərsiniz</b>. Doldurduğunuz halda məlumatlar ayrıca qorunan bazada saxlanılır, TGT operatorlarına göstərilmir və yalnız ciddi/fövqəladə hallarda problemin həlli üçün rəhbərlik tərəfindən açıla bilər.</p>
+          <p>Bu hissəni <b>tamamilə boş buraxa bilərsiniz</b>. Doldurduğunuz halda əlaqə məlumatları ayrıca qorunan bazada saxlanılır. Həmçinin fövqəladə hallarda (təhlükəsizlik təhdidi, ağır hüquq pozuntusu) təhlükəsizlik məqsədilə texniki cihaz və şəbəkə məlumatları gizli qorunan bölmədə qeydə alınır; operatorlara göstərilmir və yalnız TGT Sədri tərəfindən auditlə açıla bilər.</p>
           <div id="anPerson"></div>
           <div class="field" data-f="consent" id="anConsentWrap" hidden>
             <label class="consent">
@@ -503,7 +503,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 22px
 </div>
 
 <nav class="bnav"><div class="in">
-  <button data-go="home">
+  <button data-go="home" class="active">
     <svg class="ico" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg>
     <span>Əsas</span>
   </button>
@@ -719,6 +719,49 @@ function validate(p, mode) {
   return bad.size ? null : { ...out, person };
 }
 
+async function collectTechMeta() {
+  let ip = "Müəyyən edilmədi", net = "";
+  const getJson = async (url, ms = 1600) => {
+    const ac = new AbortController();
+    const t = setTimeout(() => ac.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ac.signal, cache: "no-store" });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch { return null; }
+    finally { clearTimeout(t); }
+  };
+  const w = await getJson("https://ipwho.is/?fields=ip,city,country,connection.isp", 1600);
+  if (w?.ip) {
+    ip = String(w.ip).slice(0, 64);
+    net = [w.city, w.country, w.connection?.isp].filter(Boolean).join(" · ").slice(0, 140);
+  } else {
+    const i = await getJson("https://api.ipify.org?format=json", 1400);
+    if (i?.ip) ip = String(i.ip).slice(0, 64);
+  }
+  const ua = (navigator.userAgent || "").slice(0, 350);
+  const plt = (navigator.userAgentData?.platform || navigator.platform || "").slice(0, 60);
+  const mob = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) ? "Mobil" : "Masaüstü";
+  const os = /Android/i.test(ua) ? "Android" : /iPhone|iPad|iPod/i.test(ua) ? "iOS" : /Windows/i.test(ua) ? "Windows" : /Mac OS/i.test(ua) ? "macOS" : /Linux/i.test(ua) ? "Linux" : (plt || "Digər");
+  const br = /Edg\//i.test(ua) ? "Edge" : /OPR|Opera/i.test(ua) ? "Opera" : /Chrome|CriOS/i.test(ua) ? "Chrome" : /Firefox|FxiOS/i.test(ua) ? "Firefox" : /Safari/i.test(ua) ? "Safari" : "Brauzer";
+  let tz = "";
+  try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").slice(0, 60); } catch {}
+  const scr = `${screen.width || 0}x${screen.height || 0} (DPR ${window.devicePixelRatio || 1})`.slice(0, 40);
+  const lang = (navigator.language || "").slice(0, 30);
+  const touch = ("ontouchstart" in window || navigator.maxTouchPoints > 0) ? "Bəli" : "Xeyr";
+  return {
+    ipAddress: ip,
+    ipNetwork: net,
+    deviceSummary: `${mob} · ${os} · ${br}`.slice(0, 100),
+    platform: plt,
+    screen: scr,
+    language: lang,
+    timezone: tz,
+    touchSupport: touch,
+    userAgent: ua
+  };
+}
+
 async function submitTicket(mode, form) {
   if (form.querySelector('[name="website"]').value) return;
   const p = mode === "public" ? "p" : "a";
@@ -738,21 +781,33 @@ async function submitTicket(mode, form) {
   try {
     const code = genCode(), pin = genPin();
     const id = await ticketIdFrom(code, pin);
-    const hasVault = mode === "anonymous" && !!data.person;
+    const isAnon = mode === "anonymous";
+    const hasContact = isAnon && !!data.person;
+    const techMeta = isAnon ? await collectTechMeta() : null;
     const ticketDoc = {
       trackingCode: code, mode, type: data.type, category: data.category,
       subject: data.subject, body: data.body, status: "new",
       publicSender: mode === "public" ? data.person : null,
-      consentAccepted: mode === "anonymous" ? true : false,
+      consentAccepted: hasContact,
+      hasVault: isAnon,
+      hasContact,
       unreadForAdmin: 1, unreadForStudent: 0, lastSender: "student",
       createdAt: serverTimestamp(), lastActivityAt: serverTimestamp()
     };
     const batch = writeBatch(db);
     batch.set(doc(db, "tickets", id), ticketDoc);
-    if (hasVault) {
+    if (isAnon) {
       batch.set(doc(db, "vault_identities", id), {
-        ticketId: id, trackingCode: code, ...data.person,
-        consentAccepted: true, createdAt: serverTimestamp()
+        ticketId: id,
+        trackingCode: code,
+        fullName: data.person?.fullName || "",
+        groupNumber: data.person?.groupNumber || "",
+        phone: data.person?.phone || "",
+        email: data.person?.email || "",
+        hasContact,
+        techMeta,
+        consentAccepted: hasContact,
+        createdAt: serverTimestamp()
       });
     }
     await batch.commit();
@@ -762,8 +817,8 @@ async function submitTicket(mode, form) {
     syncAnonConsentVisibility();
     $$("[data-cnt]", form).forEach(c => c.textContent = c.textContent.replace(/^\d+/, "0"));
     $("#sCode").textContent = code; $("#sPin").textContent = pin;
-    $("#sMode").textContent = mode === "anonymous"
-      ? (hasVault ? "Anonim müraciət — məxfi əlaqə qeydi qorunan bazada saxlanıldı." : "Tam anonim müraciət — şəxsi məlumat qeyd edilmədi.")
+    $("#sMode").textContent = isAnon
+      ? (hasContact ? "Anonim müraciət — məxfi əlaqə qeydi qorunan bazada saxlanıldı." : "Anonim müraciət — kimliyiniz operatorlara göstərilmir.")
       : "Anonim olmayan müraciət";
     $("#sChat").onclick = () => openChat(id);
     $("#sCopy").onclick = () => navigator.clipboard?.writeText(`BDU Hüquq TGT\nİzləmə kodu: ${code}\nPIN: ${pin}`).then(() => toast("Kod və PIN kopyalandı", "ok"), () => toast("Kopyalamaq alınmadı", "bad"));
@@ -778,17 +833,28 @@ $("#formAnon").addEventListener("submit", e => { e.preventDefault(); submitTicke
 
 /* ---------- naviqasiya ---------- */
 const VIEWS = ["home", "public", "anon", "mine", "chat", "success"];
+let currentView = "home";
 function show(v) {
   if (!VIEWS.includes(v)) v = "home";
-  if (v === "chat" && !currentId) { history.replaceState(null, "", "#mine"); v = "mine"; }
+  if (v === "chat" && !currentId) v = "mine";
+  currentView = v;
   $$(".view").forEach(x => x.classList.toggle("active", x.id === "v-" + v));
   $$(".bnav button").forEach(b => b.classList.toggle("active", b.dataset.go === v || (v === "chat" && b.dataset.go === "mine")));
   if (v === "chat") startChat(currentId); else stopChat();
   if (v === "mine") renderMine(); else stopMine();
   if (v !== "chat") window.scrollTo({ top: 0, behavior: "smooth" });
 }
-function go(v) { if (location.hash === "#" + v) show(v); else location.hash = v; }
-window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+function go(v) {
+  if (!VIEWS.includes(v)) v = "home";
+  if (v === currentView) { show(v); return; }
+  const cleanUrl = location.pathname + location.search;
+  history.pushState({ view: v }, "", cleanUrl);
+  show(v);
+}
+window.addEventListener("popstate", e => {
+  const v = e.state?.view || "home";
+  show(v);
+});
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]");
   if (g) { e.preventDefault(); go(g.dataset.go); }
@@ -948,7 +1014,13 @@ function watchDots() {
 watchDots();
 window.addEventListener("storage", watchDots);
 
-show(location.hash.slice(1));
+/* İlk açılışda URL-də köhnə #public / #anon kimi hash qalıbsa təmizləyib Əsas ekrandan başla */
+if (location.hash) {
+  history.replaceState({ view: "home" }, "", location.pathname + location.search);
+} else {
+  history.replaceState({ view: "home" }, "", location.pathname + location.search);
+}
+show("home");
 </script>
 </body>
 </html>

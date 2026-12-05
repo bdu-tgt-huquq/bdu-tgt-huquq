@@ -15,6 +15,7 @@
   --gold:#d4a528;--gold-2:#f6e6b4;
   --bg:#f2f5fb;--card:#ffffff;--text:#0f1c35;--muted:#5b6987;--line:#dfe6f2;
   --ok:#0f9d62;--warn:#c87d0a;--bad:#d93838;
+  --list-w:350px;--info-w:340px;
   --shadow-sm:0 2px 10px rgba(9,30,66,.05);
   --shadow:0 8px 28px rgba(9,30,66,.08);
   --shadow-lg:0 18px 44px rgba(9,30,66,.16);
@@ -69,6 +70,7 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .unread{background:var(--bad);color:#fff;border-radius:999px;padding:1.5px 7px;font-weight:800;font-size:11px}
 .spin{width:15px;height:15px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
+@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* LOGO BOX */
@@ -98,11 +100,11 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .lcard p.sub{color:var(--muted);margin:4px 0 8px;font-size:13px}
 
 /* APP SHELL */
-#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 .topbar{
   background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 65%,var(--navy-3) 100%);
   color:#fff;display:flex;align-items:center;gap:12px;padding:11px 18px;flex-wrap:wrap;
-  box-shadow:var(--shadow);position:relative;
+  box-shadow:var(--shadow);position:relative;flex-shrink:0;
 }
 .topbar::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
@@ -116,7 +118,7 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 
 .tabs{
   display:flex;gap:6px;background:#fff;border-bottom:1px solid var(--line);
-  padding:0 14px;overflow-x:auto;
+  padding:0 14px;overflow-x:auto;flex-shrink:0;
 }
 .tabs button{
   border:0;background:none;padding:12.5px 14px;font-weight:700;font-size:13.5px;
@@ -125,27 +127,64 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 }
 .tabs button:hover{color:var(--navy)}
 .tabs button.active{color:var(--navy);border-bottom-color:var(--gold)}
-.tab{display:none;flex:1;min-height:0}
-.tab.active{display:flex;flex-direction:column;animation:fadeUp .26s var(--ease) both}
+.tab{display:none;flex:1;min-height:0;overflow:hidden}
+.tab.active{display:flex;flex-direction:column;animation:fadeOnly .2s var(--ease) both}
 
 /* STATS & FILTERS */
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:13px 16px 0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:12px 16px 0;flex-shrink:0}
 .stat{
-  background:#fff;border-radius:14px;box-shadow:var(--shadow-sm);padding:11px 15px;
-  cursor:pointer;border:1.5px solid var(--line);
+  background:#fff;border-radius:14px;box-shadow:var(--shadow-sm);padding:10px 14px;
+  cursor:pointer;border:1.5px solid var(--line);min-width:0;
   transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s;
 }
 .stat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .stat.on{border-color:var(--gold);background:#fffdf6}
-.stat small{color:var(--muted);font-size:12px;font-weight:600;display:block}
-.stat b{font-size:22px;font-weight:800;color:var(--navy)}
-.filters{display:flex;gap:8px;padding:12px 16px;flex-wrap:wrap}
-.filters input{flex:2;min-width:190px}
-.filters select{flex:1;min-width:130px;width:auto}
+.stat small{color:var(--muted);font-size:12px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{font-size:21px;font-weight:800;color:var(--navy)}
+.filters-wrap{padding:10px 16px;flex-shrink:0;display:flex;flex-direction:column;gap:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters input{flex:2;min-width:190px;padding:8.5px 12px;font-size:13.5px}
+.filters select{flex:1;min-width:125px;width:auto;padding:8.5px 10px;font-size:13.5px}
+.filters-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+.date-presets{display:flex;gap:4px;flex-wrap:wrap}
+.date-presets button{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;transition:.15s;
+}
+.date-presets button:hover{border-color:#b8caec;color:var(--navy)}
+.date-presets button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.date-range{display:flex;align-items:center;gap:5px}
+.date-range input[type=date]{width:auto;padding:5px 9px;font-size:12.5px;border-radius:8px}
+.chk-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;
+  border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--text);
+}
+.chk-pill input{width:15px;height:15px;margin:0;accent-color:var(--navy-2)}
+.f-count{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}
+.f-mob-toggle{display:none}
 
-/* SPLIT VIEW */
-.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(310px,390px) 1fr;gap:13px;padding:0 16px 16px}
-.list{background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);overflow-y:auto}
+/* SPLIT VIEW & RESIZABLE PANELS */
+.split{
+  flex:1;min-height:0;display:grid;
+  grid-template-columns:var(--list-w) 12px minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  padding:0 16px 16px;
+}
+.split.list-hidden{grid-template-columns:0 0 minmax(0,1fr)}
+.split.list-hidden .list,.split.list-hidden #splitResizer{display:none}
+.resizer{
+  cursor:col-resize;display:flex;align-items:center;justify-content:center;
+  user-select:none;touch-action:none;position:relative;
+}
+.resizer::before{
+  content:"";width:4px;height:42px;border-radius:999px;background:#cbd5e7;
+  transition:background .18s,height .18s,width .18s;
+}
+.resizer:hover::before,.resizer.dragging::before{background:var(--navy-3);height:72px;width:5px}
+body.resizing{cursor:col-resize!important;user-select:none!important}
+body.resizing *{cursor:col-resize!important}
+
+.list{background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);overflow-y:auto;min-height:0;min-width:0}
 .item{
   padding:13px 15px;border-bottom:1px solid var(--line);cursor:pointer;
   border-left:4px solid transparent;transition:background .18s,border-color .18s;
@@ -160,18 +199,32 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .item .r3{display:flex;gap:6px;align-items:center;margin-top:5px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 .empty{padding:34px 20px;text-align:center;color:var(--muted)}
 
-.detail{background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.detail{background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
 .d-empty{margin:auto;color:var(--muted);text-align:center;padding:30px}
-.d-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fafcff}
+.d-head{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fafcff}
 .d-head .back{display:none;border:0;background:#e8eef9;border-radius:9px;padding:5px 10px;color:var(--navy)}
 .d-head b.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:var(--navy)}
-.d-body{flex:1;display:grid;grid-template-columns:1fr minmax(285px,360px);min-height:0}
-.d-info{overflow-y:auto;padding:15px 17px;border-left:1px solid var(--line);order:2}
+.d-tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.d-subtabs{display:none;gap:6px;padding:8px 12px;background:#f5f8fd;border-bottom:1px solid var(--line)}
+.d-subtabs button{
+  flex:1;border:1.5px solid var(--line);background:#fff;border-radius:9px;
+  padding:7px 10px;font-weight:700;font-size:12.5px;color:var(--muted);
+}
+.d-subtabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.d-body{
+  flex:1;min-height:0;display:grid;
+  grid-template-columns:minmax(0,1fr) 10px var(--info-w);
+  grid-template-rows:minmax(0,1fr);
+}
+.d-body.info-hidden{grid-template-columns:minmax(0,1fr) 0 0}
+.d-body.info-hidden #infoResizer,.d-body.info-hidden .d-info{display:none}
+#infoResizer{grid-column:2;background:#f4f7fc;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.d-info{overflow-y:auto;padding:16px 18px 28px;grid-column:3;min-height:0;min-width:0}
 .d-info h4{margin:16px 0 7px;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:800}
 .d-info h4:first-child{margin-top:0}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px}
 .kv span{color:var(--muted)}
-.kv a{color:var(--navy-2);font-weight:600}
+.kv a{color:var(--navy-2);font-weight:600;word-break:break-word}
 .statusbtns{display:flex;gap:6px;flex-wrap:wrap}
 .statusbtns button{
   flex:1;border:1.5px solid var(--line);background:#f9fbff;border-radius:10px;
@@ -181,9 +234,11 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .statusbtns button.on{background:linear-gradient(135deg,var(--navy),var(--navy-2));border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(9,30,66,.18)}
 .anonbox{background:linear-gradient(135deg,#102348,#1b3b75);color:#fff;border-radius:13px;padding:13px}
 .anonbox p{margin:4px 0 0;font-size:12.5px;opacity:.86}
+.info-width-row{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--muted)}
+.info-width-row input[type=range]{flex:1;padding:0;border:0;background:none;box-shadow:none;accent-color:var(--navy-2)}
 
 /* CHAT */
-.chat{display:flex;flex-direction:column;min-height:0;order:1}
+.chat{display:flex;flex-direction:column;min-height:0;min-width:0;grid-column:1}
 .msgs{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:9px;background:#eaeff8}
 .bub{max-width:78%;padding:9px 13px 6px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(9,30,66,.06)}
 .bub .who{font-size:11.5px;font-weight:700;margin-bottom:3px;color:var(--navy-2)}
@@ -241,6 +296,10 @@ th{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;
 .check{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-size:13px}
 .check input{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:var(--navy-2)}
 .idcard{background:#fff9e6;border:1.5px solid #eed99b;border-radius:13px;padding:14px;margin-top:10px}
+.techbox{background:#f3f6fc;border:1px solid #d5dff2;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:12.5px}
+.techbox h5{margin:0 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--navy-2)}
+.techbox .kv{font-size:12.5px;gap:4px 10px}
+.techbox .ua{margin-top:8px;padding-top:8px;border-top:1px dashed #cfd9ec;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);word-break:break-all}
 
 #toast{
   position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
@@ -251,15 +310,27 @@ th{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.bad{background:#b42b2b}#toast.ok{background:#0d7548}#toast.warn{background:#8a5900}
 
-@media(max-width:1100px){
-  .d-body{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow-y:auto}
-  .d-info{order:1;border-left:0;border-bottom:1px solid var(--line);overflow:visible}
-  .chat{order:2;min-height:420px}
+@media(max-width:980px){
+  .d-subtabs{display:flex}
+  #infoResizer,.desk-only{display:none!important}
+  .d-body,.d-body.info-hidden{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);overflow:hidden}
+  .d-info,.chat{grid-column:1!important;grid-row:1!important}
+  .d-body[data-pane="chat"] .d-info{display:none}
+  .d-body[data-pane="info"] .chat{display:none}
+  .d-body[data-pane="both"]{grid-template-rows:auto minmax(380px,1fr);overflow-y:auto}
+  .d-body[data-pane="both"] .d-info{display:block;grid-row:1!important;overflow:visible;border-bottom:1px solid var(--line)}
+  .d-body[data-pane="both"] .chat{display:flex;grid-row:2!important;min-height:380px}
 }
 @media(max-width:820px){
-  .stats{grid-template-columns:repeat(3,1fr)}
-  .stats .stat:nth-child(n+4){display:none}
-  .split{grid-template-columns:1fr}
+  .stats{display:flex;overflow-x:auto;gap:8px;padding:10px 12px 0;-webkit-overflow-scrolling:touch}
+  .stats .stat{flex:0 0 auto;min-width:96px;padding:9px 11px}
+  .stats .stat b{font-size:18px}
+  .filters-wrap{padding:8px 12px}
+  .f-mob-toggle{display:inline-flex}
+  .filters-wrap:not(.open) .f-extra{display:none}
+  .f-count{margin-left:0}
+  .split,.split.list-hidden{grid-template-columns:1fr;padding:0 12px 12px}
+  #splitResizer{display:none}
   .detail{display:none}
   #app.show-detail .detail{display:flex;position:fixed;inset:0;z-index:40;border-radius:0}
   .d-head .back{display:inline-flex}
@@ -331,16 +402,53 @@ th{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;
   <!-- MÜRACİƏTLƏR -->
   <section class="tab active" id="t-tickets">
     <div class="stats" id="stats"></div>
-    <div class="filters">
-      <input id="fQ" placeholder="Kod, mövzu, ad, qrup və ya telefon üzrə axtarış…">
-      <select id="fMode"><option value="">Bütün rejimlər</option><option value="public">Anonim olmayan (Açıq)</option><option value="anonymous">Anonim</option></select>
-      <select id="fStatus"><option value="">Bütün statuslar</option><option value="new">Qəbul edildi (yeni)</option><option value="in_review">Baxılır</option><option value="resolved">Həll edildi</option></select>
-      <select id="fType"><option value="">Bütün növlər</option></select>
-      <select id="fCat"><option value="">Bütün kateqoriyalar</option></select>
-      <button class="btn ghost sm" id="csvBtn" title="Filtrlənmiş siyahını Excel üçün yüklə">CSV Yüklə</button>
+    <div class="filters-wrap" id="filtersWrap">
+      <div class="filters">
+        <input id="fQ" placeholder="Kod, mövzu, mətn, ad, qrup, telefon və ya e-poçt…">
+        <button type="button" class="btn ghost sm f-mob-toggle" id="filterToggle">Filtrlər</button>
+        <select id="fMode" class="f-extra">
+          <option value="">Bütün rejimlər</option>
+          <option value="public">Anonim olmayan (Açıq)</option>
+          <option value="anonymous">Anonim (hamısı)</option>
+          <option value="anon_contact">Anonim — əlaqə qeydli</option>
+          <option value="anon_pure">Anonim — yalnız texniki qeyd</option>
+        </select>
+        <select id="fStatus" class="f-extra">
+          <option value="">Bütün statuslar</option>
+          <option value="new">Qəbul edildi (yeni)</option>
+          <option value="in_review">Baxılır</option>
+          <option value="resolved">Həll edildi</option>
+        </select>
+        <select id="fType" class="f-extra"><option value="">Bütün növlər</option></select>
+        <select id="fCat" class="f-extra"><option value="">Bütün kateqoriyalar</option></select>
+        <select id="fSort" class="f-extra" title="Sıralama">
+          <option value="activity_desc">Son aktivlik (yeni → köhnə)</option>
+          <option value="created_desc">Tarix (yeni → köhnə)</option>
+          <option value="created_asc">Tarix (köhnə → yeni)</option>
+          <option value="unread_first">Oxunmamışlar əvvəl</option>
+        </select>
+      </div>
+      <div class="filters-bar f-extra">
+        <div class="date-presets" id="datePresets">
+          <button type="button" data-dp="all" class="on">Bütün tarixlər</button>
+          <button type="button" data-dp="today">Bu gün</button>
+          <button type="button" data-dp="7d">Son 7 gün</button>
+          <button type="button" data-dp="30d">Son 30 gün</button>
+        </div>
+        <div class="date-range">
+          <input type="date" id="fFrom" title="Başlanğıc tarixi">
+          <span>—</span>
+          <input type="date" id="fTo" title="Bitmə tarixi">
+        </div>
+        <label class="chk-pill"><input type="checkbox" id="fUnread"><span>Yalnız oxunmamış</span></label>
+        <span class="f-count" id="fCount"></span>
+        <button type="button" class="btn ghost sm" id="fReset">Sıfırla</button>
+        <button type="button" class="btn ghost sm" id="csvBtn" title="Filtrlənmiş siyahını Excel üçün yüklə">CSV Yüklə</button>
+      </div>
     </div>
-    <div class="split">
+    <div class="split" id="splitPane">
       <div class="list" id="list"><div class="empty">Yüklənir…</div></div>
+      <div class="resizer" id="splitResizer" title="Siyahı enini tənzimləyin (iki dəfə klik — sıfırla)"></div>
       <div class="detail" id="detail"><div class="d-empty">Sol siyahıdan müraciət seçin</div></div>
     </div>
   </section>
@@ -513,13 +621,38 @@ function fmtPhone(p) { const m = /^\+994(\d{2})(\d{3})(\d{2})(\d{2})$/.exec(p ||
 function personHtml(p) {
   const wa = (p.phone || "").replace(/\D/g, "");
   return `<div class="kv">
-    <span>Ad soyad</span><b>${esc(p.fullName || "—")}</b>
-    <span>Qrup</span><b>${esc(p.groupNumber || "—")}</b>
-    <span>Telefon</span><span>${p.phone ? `<a href="tel:${esc(p.phone)}">${esc(fmtPhone(p.phone))}</a> · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : "—"}</span>
-    <span>E-poçt</span><span>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : "—"}</span>
+    <span>Ad soyad</span><b>${esc(p.fullName || "Qeyd edilməyib")}</b>
+    <span>Qrup</span><b>${esc(p.groupNumber || "Qeyd edilməyib")}</b>
+    <span>Telefon</span><span>${p.phone ? `<a href="tel:${esc(p.phone)}">${esc(fmtPhone(p.phone))}</a> · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : "Qeyd edilməyib"}</span>
+    <span>E-poçt</span><span>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : "Qeyd edilməyib"}</span>
   </div>`;
 }
+function vaultDetailHtml(v) {
+  const hasContact = !!(v.fullName || v.groupNumber || v.phone || v.email);
+  const tm = v.techMeta || null;
+  let html = hasContact
+    ? personHtml(v)
+    : `<div class="notice info" style="margin:0">Göndərən könüllü əlaqə məlumatı qeyd etməyib (yalnız texniki təhlükəsizlik qeydi mövcuddur).</div>`;
+  if (tm) {
+    html += `<div class="techbox">
+      <h5>Texniki və Şəbəkə Məlumatları (Fövqəladə Hal)</h5>
+      <div class="kv">
+        <span>IP ünvanı</span><b class="mono">${esc(tm.ipAddress || "Müəyyən edilmədi")}</b>
+        ${tm.ipNetwork ? `<span>Şəbəkə / ISP</span><span>${esc(tm.ipNetwork)}</span>` : ""}
+        <span>Cihaz / Brauzer</span><b>${esc(tm.deviceSummary || "—")}</b>
+        ${tm.platform ? `<span>Platforma</span><span>${esc(tm.platform)}</span>` : ""}
+        ${tm.screen ? `<span>Ekran</span><span>${esc(tm.screen)}</span>` : ""}
+        ${tm.timezone ? `<span>Saat qurşağı</span><span>${esc(tm.timezone)}</span>` : ""}
+        ${tm.language ? `<span>Dil / Toxunma</span><span>${esc(tm.language)} · Toxunma: ${esc(tm.touchSupport || "—")}</span>` : ""}
+      </div>
+      ${tm.userAgent ? `<div class="ua">UA: ${esc(tm.userAgent)}</div>` : ""}
+    </div>`;
+  }
+  html += `<div style="font-size:12px;color:var(--muted);margin-top:10px">Qeyd tarixi: ${fmtDate(v.createdAt)}</div>`;
+  return html;
+}
 Object.entries(TYPES).forEach(([k, v]) => $("#fType").insertAdjacentHTML("beforeend", `<option value="${k}">${v}</option>`));
+$("#fType").insertAdjacentHTML("beforeend", `<option value="sorgu">Sorğu (köhnə)</option>`);
 Object.entries(CATS).forEach(([k, v]) => $("#fCat").insertAdjacentHTML("beforeend", `<option value="${k}">${v}</option>`));
 
 /* ---------- Firebase ---------- */
@@ -717,19 +850,78 @@ function renderStats() {
 $("#stats").addEventListener("click", e => {
   const s = e.target.closest("[data-sf]"); if (!s) return;
   const k = s.dataset.sf;
-  if (k === "unread") { statFilter = statFilter === "unread" ? "" : "unread"; $("#fStatus").value = ""; }
-  else { statFilter = ""; $("#fStatus").value = k; }
+  if (k === "unread") {
+    statFilter = statFilter === "unread" ? "" : "unread";
+    $("#fUnread").checked = statFilter === "unread";
+    $("#fStatus").value = "";
+  } else {
+    statFilter = "";
+    $("#fUnread").checked = false;
+    $("#fStatus").value = k;
+  }
   renderStats(); renderList();
 });
-["fQ", "fMode", "fStatus", "fType", "fCat"].forEach(id => $("#" + id).addEventListener("input", () => { if (id === "fStatus") statFilter = ""; renderStats(); renderList(); }));
+$("#filterToggle").addEventListener("click", () => {
+  const open = $("#filtersWrap").classList.toggle("open");
+  $("#filterToggle").textContent = open ? "Gizlət" : "Filtrlər";
+});
+function localDayStr(d) {
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+$("#datePresets").addEventListener("click", e => {
+  const b = e.target.closest("[data-dp]"); if (!b) return;
+  const dp = b.dataset.dp;
+  $$("#datePresets button").forEach(x => x.classList.toggle("on", x === b));
+  const now = new Date();
+  if (dp === "all") { $("#fFrom").value = ""; $("#fTo").value = ""; }
+  else if (dp === "today") { $("#fFrom").value = localDayStr(now); $("#fTo").value = localDayStr(now); }
+  else if (dp === "7d") { const s = new Date(now); s.setDate(s.getDate() - 6); $("#fFrom").value = localDayStr(s); $("#fTo").value = localDayStr(now); }
+  else if (dp === "30d") { const s = new Date(now); s.setDate(s.getDate() - 29); $("#fFrom").value = localDayStr(s); $("#fTo").value = localDayStr(now); }
+  renderList();
+});
+["fFrom", "fTo"].forEach(id => $("#" + id).addEventListener("change", () => {
+  $$("#datePresets button").forEach(x => x.classList.remove("on"));
+  renderList();
+}));
+$("#fUnread").addEventListener("change", e => {
+  statFilter = e.target.checked ? "unread" : "";
+  renderStats(); renderList();
+});
+$("#fReset").addEventListener("click", () => {
+  $("#fQ").value = ""; $("#fMode").value = ""; $("#fStatus").value = ""; $("#fType").value = ""; $("#fCat").value = "";
+  $("#fSort").value = "activity_desc"; $("#fFrom").value = ""; $("#fTo").value = ""; $("#fUnread").checked = false;
+  statFilter = "";
+  $$("#datePresets button").forEach(x => x.classList.toggle("on", x.dataset.dp === "all"));
+  renderStats(); renderList();
+});
+["fQ", "fMode", "fStatus", "fType", "fCat", "fSort"].forEach(id => $("#" + id).addEventListener("input", () => {
+  if (id === "fStatus") { statFilter = ""; $("#fUnread").checked = false; }
+  renderStats(); renderList();
+}));
 function filtered() {
-  const q = $("#fQ").value.trim().toLowerCase(), m = $("#fMode").value, s = $("#fStatus").value, ty = $("#fType").value, c = $("#fCat").value;
-  return tickets.filter(t => {
-    if (m && t.mode !== m) return false;
+  const q = $("#fQ").value.trim().toLowerCase(), m = $("#fMode").value, s = $("#fStatus").value;
+  const ty = $("#fType").value, c = $("#fCat").value, sort = $("#fSort").value;
+  const unreadOnly = $("#fUnread").checked || statFilter === "unread";
+  const fromVal = $("#fFrom").value, toVal = $("#fTo").value;
+  const fromMs = fromVal ? new Date(fromVal + "T00:00:00").getTime() : null;
+  const toMs = toVal ? new Date(toVal + "T23:59:59.999").getTime() : null;
+
+  const res = tickets.filter(t => {
+    if (m === "public" && t.mode !== "public") return false;
+    if (m === "anonymous" && t.mode !== "anonymous") return false;
+    if (m === "anon_contact" && !(t.mode === "anonymous" && t.hasContact === true)) return false;
+    if (m === "anon_pure" && !(t.mode === "anonymous" && t.hasContact !== true)) return false;
     if (s && t.status !== s) return false;
     if (ty && t.type !== ty) return false;
     if (c && t.category !== c) return false;
-    if (statFilter === "unread" && !(t.unreadForAdmin > 0)) return false;
+    if (unreadOnly && !(t.unreadForAdmin > 0)) return false;
+    if (fromMs !== null || toMs !== null) {
+      const dt = toDate(t.createdAt)?.getTime();
+      if (!dt) return false;
+      if (fromMs !== null && dt < fromMs) return false;
+      if (toMs !== null && dt > toMs) return false;
+    }
     if (q) {
       const p = t.publicSender || {};
       const hay = [t.trackingCode, t.subject, t.body, p.fullName, p.groupNumber, p.phone, p.email].join(" ").toLowerCase();
@@ -737,9 +929,22 @@ function filtered() {
     }
     return true;
   });
+
+  const ts = v => toDate(v)?.getTime() || 0;
+  res.sort((a, b) => {
+    if (sort === "created_desc") return ts(b.createdAt) - ts(a.createdAt);
+    if (sort === "created_asc") return ts(a.createdAt) - ts(b.createdAt);
+    if (sort === "unread_first") {
+      const d = (b.unreadForAdmin || 0) - (a.unreadForAdmin || 0);
+      return d !== 0 ? d : ts(b.lastActivityAt) - ts(a.lastActivityAt);
+    }
+    return ts(b.lastActivityAt) - ts(a.lastActivityAt);
+  });
+  return res;
 }
 function renderList() {
   const list = filtered();
+  $("#fCount").textContent = tickets.length ? `Göstərilir: ${list.length} / ${tickets.length}` : "";
   if (!list.length) { $("#list").innerHTML = `<div class="empty">${tickets.length ? "Filtrə uyğun müraciət tapılmadı." : "Hələ müraciət daxil olmayıb."}</div>`; return; }
   $("#list").innerHTML = list.map(t => {
     const [sl, sc] = STATUS[t.status] || STATUS.new;
@@ -759,14 +964,65 @@ function closeDetail() {
   $("#app").classList.remove("show-detail");
   $$(".item.sel").forEach(x => x.classList.remove("sel"));
 }
+/* ---------- panel ölçüləndirmə (resizable layout) ---------- */
+const LAYOUT_KEY = "tgt_admin_layout_v1";
+let layoutState = { listW: 350, infoW: 340, listHidden: false, infoHidden: false, mobilePane: "both" };
+try { Object.assign(layoutState, JSON.parse(localStorage.getItem(LAYOUT_KEY)) || {}); } catch {}
+function applyLayout() {
+  const r = document.documentElement.style;
+  r.setProperty("--list-w", Math.max(240, Math.min(580, layoutState.listW || 350)) + "px");
+  r.setProperty("--info-w", Math.max(240, Math.min(560, layoutState.infoW || 340)) + "px");
+  $("#splitPane")?.classList.toggle("list-hidden", !!layoutState.listHidden);
+  $("#dBody")?.classList.toggle("info-hidden", !!layoutState.infoHidden);
+  const b1 = $("#toggleListBtn");
+  if (b1) b1.textContent = layoutState.listHidden ? "Siyahını göstər" : "Siyahını gizlət";
+  const b2 = $("#toggleInfoBtn");
+  if (b2) b2.textContent = layoutState.infoHidden ? "Detalları göstər" : "Detalları gizlət";
+  const rng = $("#infoRange");
+  if (rng) rng.value = layoutState.infoW;
+}
+function saveLayout() { try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(layoutState)); } catch {} }
+function bindResizer(el, onDrag, onReset) {
+  if (!el) return;
+  el.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    el.setPointerCapture?.(e.pointerId);
+    el.classList.add("dragging");
+    document.body.classList.add("resizing");
+    const move = ev => onDrag(ev);
+    const up = () => {
+      el.classList.remove("dragging");
+      document.body.classList.remove("resizing");
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      saveLayout();
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  });
+  el.addEventListener("dblclick", () => { onReset(); applyLayout(); saveLayout(); });
+}
+applyLayout();
+bindResizer($("#splitResizer"), ev => {
+  const rect = $("#splitPane").getBoundingClientRect();
+  layoutState.listW = Math.round(Math.max(240, Math.min(580, ev.clientX - rect.left - 16)));
+  applyLayout();
+}, () => { layoutState.listW = 350; layoutState.listHidden = false; });
+
 function openDetail(id) {
   closeDetail(); selectedId = id;
   $$(".item").forEach(x => x.classList.toggle("sel", x.dataset.id === id));
   $("#app").classList.add("show-detail");
   $("#detail").innerHTML = `
     <div class="d-head" id="dHead"></div>
-    <div class="d-body">
+    <div class="d-subtabs" id="dSubtabs">
+      <button type="button" data-pane="both">Hamısı</button>
+      <button type="button" data-pane="chat">Canlı Çat</button>
+      <button type="button" data-pane="info">Detallar və İdarəetmə</button>
+    </div>
+    <div class="d-body" id="dBody" data-pane="${esc(layoutState.mobilePane || "both")}">
       <div class="d-info" id="dInfo"></div>
+      <div class="resizer" id="infoResizer" title="Panel enini tənzimləyin (iki dəfə klik — sıfırla)"></div>
       <div class="chat">
         <div class="msgs" id="dMsgs"><div class="sysmsg">Yüklənir…</div></div>
         <div class="quick">${QUICK.map((q, i) => `<button data-q="${i}" title="${esc(q)}">${esc(q.slice(0, 34))}…</button>`).join("")}</div>
@@ -778,6 +1034,21 @@ function openDetail(id) {
         </form>
       </div>
     </div>`;
+  $$("#dSubtabs button").forEach(b => {
+    b.classList.toggle("on", b.dataset.pane === (layoutState.mobilePane || "both"));
+    b.onclick = () => {
+      layoutState.mobilePane = b.dataset.pane;
+      $("#dBody").dataset.pane = b.dataset.pane;
+      $$("#dSubtabs button").forEach(x => x.classList.toggle("on", x === b));
+      saveLayout();
+    };
+  });
+  bindResizer($("#infoResizer"), ev => {
+    const rect = $("#dBody").getBoundingClientRect();
+    layoutState.infoW = Math.round(Math.max(240, Math.min(560, rect.right - ev.clientX)));
+    applyLayout();
+  }, () => { layoutState.infoW = 340; layoutState.infoHidden = false; });
+  applyLayout();
   renderDetailInfo();
   detailUnsubs.push(onSnapshot(query(collection(db, "tickets", id, "messages"), orderBy("createdAt", "asc")), qs => {
     msgs = qs.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })); renderMsgs();
@@ -801,16 +1072,25 @@ function renderDetailInfo() {
   const [sl, sc] = STATUS[t.status] || STATUS.new;
   $("#dHead").innerHTML = `<button class="back" id="dBack" aria-label="Geri"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><b class="code">${esc(t.trackingCode)}</b>
     <span class="badge ${t.mode === "anonymous" ? "md-anon" : "md-pub"}">${t.mode === "anonymous" ? "Anonim" : "Açıq"}</span>
-    <span class="badge ${sc}">${sl}</span><span style="margin-left:auto;font-size:12px;color:var(--muted)">${fmtDate(t.createdAt)}</span>`;
+    <span class="badge ${sc}">${sl}</span>
+    <div class="d-tools">
+      <span style="font-size:12px;color:var(--muted)">${fmtDate(t.createdAt)}</span>
+      <button type="button" class="btn ghost sm desk-only" id="toggleListBtn"></button>
+      <button type="button" class="btn ghost sm desk-only" id="toggleInfoBtn"></button>
+    </div>`;
   $("#dBack").onclick = closeDetail;
+  $("#toggleListBtn").onclick = () => { layoutState.listHidden = !layoutState.listHidden; applyLayout(); saveLayout(); };
+  $("#toggleInfoBtn").onclick = () => { layoutState.infoHidden = !layoutState.infoHidden; applyLayout(); saveLayout(); };
+  applyLayout();
   let sender;
   if (t.mode === "public") sender = personHtml(t.publicSender || {});
   else {
-    const hasVault = t.hasVault !== false && t.consentAccepted !== false;
-    sender = `<div class="anonbox"><b>Anonim istifadəçi</b><p>${hasVault ? "Məxfi əlaqə qeydi qorunan bazada mövcuddur (operatorlara qapalıdır)." : "Göndərən heç bir əlaqə məlumatı qeyd etməyib (tam anonim)."}</p></div>`;
-    if (t.vaultPurged) sender += `<div class="notice info">Məxfi şəxsiyyət qeydi 180 günlük qaydaya əsasən silinib.</div>`;
-    else if (hasVault && isSuper()) sender += `<button class="btn bad sm" style="margin-top:10px;width:100%" id="bgOpen">Fövqəladə Şəxsiyyəti Aç</button>`;
-    else if (hasVault) sender += `<div style="font-size:12px;color:var(--muted);margin-top:8px">Ciddi hallarda yalnız TGT Sədri (superadmin) şəxsiyyəti aça bilər.</div>`;
+    const hasVault = t.hasVault !== false;
+    const hasContact = t.hasContact === true || (t.hasVault === undefined && t.consentAccepted === true);
+    sender = `<div class="anonbox"><b>Anonim istifadəçi</b><p>${hasContact ? "Könüllü əlaqə məlumatı və texniki təhlükəsizlik qeydi qorunan bazada mövcuddur (operatorlara qapalıdır)." : "Şəxsi əlaqə məlumatı qeyd edilməyib. Yalnız fövqəladə hallar üçün texniki cihaz/şəbəkə qeydi qorunan bazada saxlanılır."}</p></div>`;
+    if (t.vaultPurged) sender += `<div class="notice info">Məxfi qeydlər 180 günlük qaydaya əsasən silinib.</div>`;
+    else if (hasVault && isSuper()) sender += `<button class="btn bad sm" style="margin-top:10px;width:100%" id="bgOpen">Fövqəladə Məlumatları Aç (IP / Cihaz / Əlaqə)</button>`;
+    else if (hasVault) sender += `<div style="font-size:12px;color:var(--muted);margin-top:8px">Ciddi hallarda yalnız TGT Sədri (superadmin) məxfi məlumatları aça bilər.</div>`;
   }
   $("#dInfo").innerHTML = `
     <h4>Status</h4>
@@ -818,10 +1098,24 @@ function renderDetailInfo() {
     <h4>Müraciət detalları</h4>
     <div class="kv"><span>Növ</span><b>${esc(LEGACY_TYPES[t.type] || t.type)}</b><span>Kateqoriya</span><b>${esc(CATS[t.category] || t.category)}</b><span>Göndərilib</span><span>${fmtDate(t.createdAt)}</span><span>Son aktivlik</span><span>${fmtDate(t.lastActivityAt)}</span></div>
     <h4>Göndərən</h4>${sender}
-    ${isSuper() ? `<h4>İdarəetmə</h4><button class="btn ghost sm" id="delBtn" style="color:var(--bad)">Müraciəti tam sil</button>` : ""}`;
+    ${isSuper() ? `<h4>İdarəetmə</h4><button class="btn ghost sm" id="delBtn" style="color:var(--bad)">Müraciəti tam sil</button>` : ""}
+    <div class="desk-only">
+      <h4>Panel ölçüsü</h4>
+      <div class="info-width-row">
+        <span>En</span>
+        <input type="range" id="infoRange" min="240" max="560" value="${layoutState.infoW}">
+        <button type="button" class="btn ghost sm" id="resetLayoutBtn" style="padding:4px 8px;font-size:11.5px">Sıfırla</button>
+      </div>
+    </div>`;
   $$("#dInfo [data-st]").forEach(b => b.onclick = () => setStatus(b.dataset.st));
   $("#bgOpen") && ($("#bgOpen").onclick = () => openBreakGlass(t));
   $("#delBtn") && ($("#delBtn").onclick = () => deleteTicket(t));
+  $("#infoRange")?.addEventListener("input", e => { layoutState.infoW = +e.target.value; applyLayout(); });
+  $("#infoRange")?.addEventListener("change", saveLayout);
+  $("#resetLayoutBtn")?.addEventListener("click", () => {
+    layoutState = { ...layoutState, listW: 350, infoW: 340, listHidden: false, infoHidden: false };
+    applyLayout(); saveLayout();
+  });
 }
 function renderMsgs() {
   const t = cur(), box = $("#dMsgs"); if (!t || !box) return;
@@ -889,7 +1183,7 @@ $("#bgGo").addEventListener("click", async () => {
     if (g.exists()) await addDoc(collection(db, "break_glass_logs"), log);
     else await setDoc(grantRef, log);
     const v = await getDoc(doc(db, "vault_identities", t.id));
-    $("#bgId").innerHTML = v.exists() ? personHtml(v.data()) + `<div style="font-size:12px;color:var(--muted);margin-top:8px">Qeyd tarixi: ${fmtDate(v.data().createdAt)}</div>` : "Məxfi əlaqə qeydi tapılmadı (göndərən boş buraxmış və ya silinmiş ola bilər).";
+    $("#bgId").innerHTML = v.exists() ? vaultDetailHtml(v.data()) : "Məxfi qeyd tapılmadı (silinmiş və ya köhnə versiyada göndərilmiş ola bilər).";
     $("#bgStep1").classList.add("hidden"); $("#bgStep2").classList.remove("hidden");
   } catch (e) { console.error(e); toast("Əməliyyat alınmadı: " + (e.code || e.message), "bad"); }
   finally { btn.disabled = false; }
